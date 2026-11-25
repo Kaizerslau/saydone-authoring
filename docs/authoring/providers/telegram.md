@@ -19,3 +19,12 @@ provider credentials в C2 source не допускаются.
 payload или credentials.
 
 Этот набор не заявляет поддержку VK, Instagram или иных provider adapters.
+
+Для photo/video используйте один media call с text/content и последующими message.button. Для авторизованной старой choice-кнопки можно объявить один on.callback, действующий в активной композиции. См. LANGUAGE.md и ROUTING.md.
+
+Для обычной ссылки используйте `message.button(label: "Открыть сайт", url: "https://example.com")` без перехода. Ссылка может быть рядом с callback-кнопкой; пример — `examples/url-buttons.c2`.
+
+Команда `/hook` переводит в ожидание следующего Telegram message update. Пример
+возвращает сохранённый JSON без добавления текста, включая фактические данные
+фото или видео, в пределах действующего лимита 4096 символов.
+[telegram-update-capture.c2](../c2/examples/telegram-update-capture.c2).

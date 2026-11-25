@@ -1,0 +1,22 @@
+language "saydone-r2/1"
+registry "media-callback-1"
+project demo(name: "Помощь", locale: "ru")
+external.route start(kind: action, value: start, target: main.menu)
+funnel main {
+  block menu {
+    message.send(text: "Главное меню")
+    message.button(key: help, label: "Помощь")
+    message.button(key: catalog, label: "Каталог") => catalog
+    message.button(key: acknowledge, label: "Понятно")
+  }
+  block catalog {
+    message.send(text: "Каталог товаров")
+    message.button(key: help, label: "Нужна помощь?")
+    message.button(key: contact, label: "Связаться с нами")
+  }
+  block support {
+    on.callback(key: help)
+    on.callback(key: contact)
+    message.send(text: "Чем можем помочь?")
+  }
+}

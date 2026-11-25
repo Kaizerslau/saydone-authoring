@@ -13,5 +13,85 @@
     { "id": "branching", "fixture": "docs/authoring/c2/examples/branching.c2", "primitives": ["on.text", "text_input", "content_binding", "restart"] }
   ],
   "regressions": [{ "primitive": "hosted_checkout", "test": "packages/modules/bot-authoring/test/c2-payment.test.ts" }],
-  "unsupported": ["telegram_contact", "request_contact", "request_location", "url_button", "button_aliases", "regex", "fuzzy", "expressions"]
+  "unsupported": ["telegram_contact", "request_contact", "request_location", "url_button", "button_aliases", "regex", "fuzzy", "expressions"],
+  "mediaCallbackReference": {
+    "referenceVersion": 1,
+    "languageVersion": "saydone-r2/1",
+    "authority": [
+      "packages/modules/bot-authoring/src/c2-operation-descriptions.ts",
+      "packages/modules/bot-authoring/src/c2-types.ts"
+    ],
+    "media": {
+      "telegram.sendPhoto": {
+        "required": [
+          "fileId"
+        ],
+        "captionSources": [
+          "text",
+          "content"
+        ],
+        "captionSourceMaxCount": 1,
+        "buttons": "following message.button"
+      },
+      "telegram.sendVideo": {
+        "required": [
+          "fileId"
+        ],
+        "captionSources": [
+          "text",
+          "content"
+        ],
+        "captionSourceMaxCount": 1,
+        "buttons": "following message.button"
+      },
+      "telegram.sendVideoNote": {
+        "required": [
+          "fileId"
+        ],
+        "captionSources": [],
+        "buttons": "following message.button"
+      }
+    },
+    "caption": {
+      "maximum": 1024,
+      "unit": "Unicode scalar after supported provider entity parsing and whitespace normalization",
+      "staticError": "telegram_caption_too_long",
+      "runtimeError": "telegram_caption_too_long",
+      "truncation": false,
+      "splitting": false,
+      "dynamicValidation": "before provider API"
+    },
+    "on.callback": {
+      "required": [
+        "key"
+      ],
+      "optional": [
+        "funnel",
+        "block",
+        "message"
+      ],
+      "paired": [
+        "funnel",
+        "block"
+      ],
+      "messageOrdinal": "1-based authored send operation in referenced block",
+      "target": "local block key",
+      "resolution": "exactly one authored choice button",
+      "conflicts": "reject multiple explicit handlers for one authorized action",
+      "authorization": "existing server-resolved callback authorizer and version pin",
+      "scope": "active composition, independent of current block",
+      "restart": false
+    },
+    "examples": [
+      "examples/photo-caption-buttons.c2",
+      "examples/video-caption-buttons.c2",
+      "examples/video-note-buttons.c2",
+      "examples/old-menu-callback.c2",
+      "examples/qualified-callback.c2",
+      "examples/telegram-update-capture.c2"
+    ],
+    "negativeExamples": [
+      "examples/negative/caption-too-long.c2"
+    ]
+  }
 }

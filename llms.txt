@@ -1,16 +1,5 @@
-# SayDone Language C2
+# SayDone Script v1
 
-- Начало: [AI_START_HERE.md](AI_START_HERE.md)
-- Язык: [docs/authoring/c2/LANGUAGE.md](docs/authoring/c2/LANGUAGE.md)
-- Операции: [docs/authoring/c2/CORE_OPERATIONS.md](docs/authoring/c2/CORE_OPERATIONS.md)
-- Маршрутизация: [docs/authoring/c2/ROUTING.md](docs/authoring/c2/ROUTING.md)
-- Поля и интеграции: [docs/authoring/c2/DATA_AND_INTEGRATIONS.md](docs/authoring/c2/DATA_AND_INTEGRATIONS.md)
-- Lifecycle: [docs/authoring/c2/ACCEPTANCE_AND_LIFECYCLE.md](docs/authoring/c2/ACCEPTANCE_AND_LIFECYCLE.md)
-- Проверяемые examples: [docs/authoring/c2/examples/README.md](docs/authoring/c2/examples/README.md)
-
-Основной формат нового authoring — полный C2 source. `legacy/v1-json` — только
-совместимость и history.
-
-Current authoring: one Project has one full C2 source with multiple funnel sections.
-Do not require independent Funnel source versions or attachments for new Projects.
-See docs/authoring/c2/LANGUAGE.md and examples/multi-funnel-routing.c2.
+- Начало работы: [AI_START_HERE.md](AI_START_HERE.md)
+- Справочник Script v1: [docs/authoring/saydone-script-v1.md](docs/authoring/saydone-script-v1.md)
+- Существующие C2 проекты: [docs/authoring/c2/README.md](docs/authoring/c2/README.md)

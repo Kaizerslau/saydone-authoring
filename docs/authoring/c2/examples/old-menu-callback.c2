@@ -1,0 +1,20 @@
+language "saydone-r2/1"
+registry "media-callback-1"
+project demo(name: "Медиа", locale: "ru")
+content greeting(text: "Добро пожаловать", required: [])
+external.route start(kind: action, value: start, target: main.menu)
+funnel main {
+ block menu {
+  message.send(content: greeting)
+  message.button(key: catalog, label: "Каталог", row: 1) => catalog
+  message.button(key: menu, label: "Меню", row: 1) => menu
+  on.callback(key: menu) => menu
+ }
+ block catalog {
+  message.send(text: "Каталог")
+  on.command(name: details) => details
+ }
+ block details {
+  message.send(text: "Подробности")
+ }
+}

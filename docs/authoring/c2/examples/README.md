@@ -24,9 +24,9 @@
 - [dynamic-checkout.c2](./dynamic-checkout.c2) — две продуктовые ветки BOT-A,
   один общий checkout и explicit DataField bindings для суммы, описания, email
   покупателя и фискальной позиции.
-- [telegram-update-capture.c2](./telegram-update-capture.c2) — ожидание
-  следующего Telegram Update и безопасный echo сохранённого raw JSON
-  через обычный content/DataField путь.
+- [telegram-update-capture.c2](./telegram-update-capture.c2) — команда `/hook`,
+  приглашение и ответ исходным JSON следующего текстового сообщения, контакта,
+  фото, видео или видеосообщения. Лимит сохранённого JSON — 4096 символов.
 - [telegram-file-id-media.c2](./telegram-file-id-media.c2) — три узких
   Telegram file_id media action без asset/upload/download.
 - [telegram-inline-keyboards.c2](./telegram-inline-keyboards.c2) — 50 C2
@@ -37,3 +37,7 @@
 
 Во всех examples named calls находятся на одной строке. Они не содержат
 credentials, runtime IDs или provider payloads.
+
+Media/callback: photo-caption-buttons.c2, video-caption-buttons.c2, video-note-buttons.c2, old-menu-callback.c2, qualified-callback.c2.
+
+- [url-buttons.c2](./url-buttons.c2) — HTTPS URL-кнопка рядом с callback-кнопкой в одной строке.

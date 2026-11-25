@@ -1,0 +1,14 @@
+language "saydone-r2/1"
+registry "c2-dialogue-1"
+project demo(name: "Сайт", locale: "ru")
+external.route start(kind: action, value: start, target: main.menu)
+funnel main {
+ block menu {
+  message.send(text: "Откройте наш сайт")
+  message.button(label: "Открыть сайт", url: "https://example.com", row: 1)
+  message.button(key: help, label: "Помощь", row: 1) => help
+ }
+ block help {
+  message.send(text: "Помощь")
+ }
+}

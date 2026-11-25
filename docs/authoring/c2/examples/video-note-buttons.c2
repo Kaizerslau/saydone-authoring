@@ -1,0 +1,19 @@
+language "saydone-r2/1"
+registry "media-callback-1"
+project demo(name: "Медиа", locale: "ru")
+content greeting(text: "Добро пожаловать", required: [])
+external.route start(kind: action, value: start, target: main.menu)
+funnel main {
+ block menu {
+  telegram.sendVideoNote(fileId: "VIDEO_NOTE_ID")
+  message.button(key: catalog, label: "Каталог", row: 1) => catalog
+  message.button(key: support, label: "Поддержка", row: 1) => support
+ }
+ block catalog {
+  message.send(text: "Каталог")
+  on.callback(key: support, funnel: main, block: menu) => support
+ }
+ block support {
+  message.send(text: "Поддержка")
+ }
+}

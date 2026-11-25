@@ -1,0 +1,23 @@
+{
+  "language": "saydone-script/1",
+  "purpose": "Навигационный указатель; авторитетный синтаксис и ограничения приведены в руководстве.",
+  "guide": "../saydone-script-v1.md",
+  "examples": "examples.md",
+  "operations": {
+    "data.set": "Данные и вычисления",
+    "data.unset": "Данные и вычисления",
+    "message.send": "Telegram Messaging в клиентском lifecycle",
+    "message.button": "Telegram Messaging в клиентском lifecycle",
+    "telegram.sendPhoto": "Telegram Messaging в клиентском lifecycle",
+    "telegram.sendVideo": "Telegram Messaging в клиентском lifecycle",
+    "telegram.sendVideoNote": "Telegram Messaging в клиентском lifecycle",
+    "schedule.create": "Durable schedules",
+    "schedule.cancel": "Durable schedules",
+    "http.request": "Контролируемый HTTP в Runtime B",
+    "http.save": "Контролируемый HTTP в Runtime B",
+    "billing.checkout": "Billing и hosted checkout в Runtime B",
+    "analytics.track": "Бизнес-события Analytics"
+  },
+  "routing": ["next", "on.message", "on.event", "input.capture"],
+  "compatibility": "Script, C2 и BotSpec JSON — разные исходные форматы."
+}

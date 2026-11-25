@@ -1,5 +1,7 @@
 # Операции и поток управления SayDone Language
 
+При проектировании новой операции, аргумента или grammar обязательно применение правила единого семантического словаря C2. Правило сохраняет описанный ниже действующий синтаксис.
+
 Общие операции не получают provider-prefixed вариантов:
 
 <!-- c2-operation-signatures:start -->
@@ -48,6 +50,8 @@ operation: retry и recovery этой operation не перечитывают Da
 `paymentKey`. C2 не принимает provider credentials, произвольный checkout URL,
 client-controlled payment authority, арифметику или другие денежные выражения.
 
+DEC-0219 задаёт для новых платных клубов композицию общих возможностей и авторские правила доступа; существование всех необходимых операций и payment data вне текущего блока ещё требует проверки. ISSUE-0022 сохраняет вопрос совместимости прежних обязательств.
+
 Публично проверенный end-to-end authoring path использует
 `checkoutType: one_time`. One-time checkout не является recurring subscription:
 этот набор не заявляет Prodamus recurring contract/callbacks, полноценную
@@ -57,7 +61,7 @@ entitlement-aware reminders либо automatic expiry/grace/revoke. Для та�
 доказательством subscription lifecycle.
 
 `input.capture(...) => local_block`, `on.text(...) => local_block` и
-`message.button(...) => local_block` — структурный ввод, exact text и
+`message.button(...)` с необязательной локальной целью `=> local_block` — структурный ввод, exact text и
 модификатор последнего сообщения, а не новые effect-producing операции.
 Их сигнатуры и ограничения — в [LANGUAGE](LANGUAGE.md#базовый-диалог).
 
@@ -79,3 +83,14 @@ compiler возвращает `c2.compile.internal_route_requires_composition`, 
 `saveState:true` используется по умолчанию и допускает durable position.
 `saveState:false` запускает transient chain; если она не достигает stateful
 block, CN-1D завершает invocation без искусственного active flow.
+
+
+## Подтверждение оплаты после навигации
+
+Billing сохраняет оплату независимо от текущего блока и реакции C2. Авторская реакция `on.event(name: PAYMENT_SUCCEEDED, paymentKey: course) => done` выбирается в текущей опубликованной логике: разместите такой handler во всех блоках, из которых нужна реакция на `course`, в том числе в меню, куда ведёт `/start`. Существующего `on.event` достаточно; platform-wide automatic subscription нет. В остальных блоках отсутствие handler означает отсутствие авторского действия. `paymentKey` — ключ исходного checkout, private result сохраняет также exact paymentExecutionId; новая навигация не переназначает старый платёж новому checkout.
+
+В кабинете автоматически виден один системный факт `PAYMENT_SUCCEEDED, paymentKey: course` в достоверно связанном диалоге. Это не Telegram send и не результат reducer. Полный последний authenticated webhook показывается owner в системных данных Entity одним readonly значением; `field`/`data.set` не нужны. Он не входит в C2 DataView/AI context/исходящие сообщения. Отсутствие causal диалога не мешает Billing и не создаёт фиктивную переписку.
+
+Photo/video принимают optional `text` или `content` для caption и последующие `message.button`. VideoNote поддерживает кнопки без caption. Каждая операция создаёт один SEND_CONTENT с закреплённой доставкой. Лимиты приведены в LANGUAGE.md, обработка старой кнопки через `on.callback` — в ROUTING.md.
+
+Статическая HTTPS URL-кнопка: `message.button(label: "Открыть сайт", url: "https://example.com")` без перехода; можно смешивать с choice-кнопками и задавать `row` для всех кнопок. См. [пример](examples/url-buttons.c2). Checkout URL остаётся исключительно trusted runtime результатом.

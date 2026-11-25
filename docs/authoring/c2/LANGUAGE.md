@@ -1,5 +1,9 @@
 # SayDone Language (внутренний контракт: C2)
 
+Будущий дизайн C2 фиксирует согласованное направление: реализация не начата, действующая grammar сохраняется, а будущие примеры могут не проходить текущий parser.
+
+При проектировании новой операции, аргумента или grammar обязательно применение правила единого семантического словаря C2. Правило сохраняет описанный ниже действующий синтаксис.
+
 SayDone Language использует точный заголовок `language "saydone-r2/1"` и выбранную по
 `DEC-0132` построчную грамматику. Parser сохраняет source spans, строки,
 колонки, declaration structure и logical references. Семантическая модель не зависит
@@ -49,7 +53,7 @@ DataField должен существовать и в момент создан�
 
 `buttonLabel` и `buttonAction` задаются вместе. Для `buttonAction` допустимо
 только точное действие `hosted_checkout`; обычные кнопки используют отдельную
-форму `message.button`, описанную ниже. URL, checkout identifier, provider и
+форму `message.button`, описанную ниже. Платёжный URL, checkout identifier, provider и
 платёжные параметры автор не задаёт. Runtime разрешает действие в обычную
 HTTPS URL-кнопку только из exact trusted `CHECKOUT_CREATED` lineage и иначе
 fail-closed не отправляет сообщение.
@@ -84,7 +88,7 @@ input.capture(type: email, field: email, invalid: retry, maxAttempts: 3, exhaust
 области жизни и очистка значений совпадают с существующим DataField runtime.
 
 `telegram_update` — узкая Telegram-specific форма для ожидания **следующего
-Telegram Update**. Она принимает text, contact или media-message и сохраняет
+Telegram Update**. Она принимает текст, контакт, фото, видео или видеосообщение и сохраняет
 exact JSON нормализованного входящего Update в text DataField без
 преобразования в произвольный expression. Поле должно иметь `type: text` без
 format. Длина JSON ограничена 4096 символами, чтобы его можно было безопасно
@@ -93,7 +97,9 @@ format. Длина JSON ограничена 4096 символами, чтобы
 или любого не-Telegram event. Для одной capture не доступны
 `invalid`/`maxAttempts`/`exhausted` и `after`/`timeout`: вход уже прошёл
 trusted Telegram normalization и не должен создавать несколько competing
-timers. Полный пример — [telegram-update-capture.c2](examples/telegram-update-capture.c2).
+timers. Полный пример `/hook` выводит содержимое `raw_update` целиком.
+В ответе будут поля и значения фактического сообщения.
+[telegram-update-capture.c2](examples/telegram-update-capture.c2).
 `data.set` по-прежнему задаёт authored literal, не текущий вход.
 
 Text имеет `trim: true, required: true` по умолчанию. `required` проверяет
@@ -135,6 +141,8 @@ message.button(key: no, label: "Нет") => restart
 кнопку. Generated eventType и provider payload не являются C2 source.
 Смешение этих кнопок с `buttonAction` в одном сообщении не поддерживается.
 
+Обычная URL-кнопка задаётся без `key` и перехода: `message.button(label: "Открыть сайт", url: "https://example.com", row: 1)`. Допустим только статический абсолютный HTTPS URL без credentials и управляющих символов, длиной до 2048. Ссылка открывается клиентом Telegram без callback и перехода Flow. Её можно разместить вместе с choice-кнопками после `message.send`, `telegram.sendPhoto` или `telegram.sendVideo`. Полный пример: [url-buttons.c2](examples/url-buttons.c2). Для `hosted_checkout` ссылка по-прежнему поступает только из trusted `CHECKOUT_CREATED`.
+
 По умолчанию каждая `message.button` получает собственную Telegram inline-строку:
 это сохраняет rendering старых C2 source. Для явной раскладки добавьте одинаково
 явный положительный integer `row` каждой кнопке данного сообщения:
@@ -159,7 +167,7 @@ copy-ready пример с 16 первыми и всеми 50 кнопками: 
 [меню](examples/menu.c2), [форма](examples/lead-form.c2), [ветвление](examples/branching.c2).
 
 Не поддерживаются в C2: `telegram_contact` capture, request_contact/location,
-произвольные URL-кнопки, aliases кнопок, dynamic expressions, regex/fuzzy.
+aliases кнопок, dynamic expressions, regex/fuzzy.
 Их наличие в BotSpec не расширяет C2. Старые C2 без новых форм сохраняют
 semantic shape/checksum; миграция persisted source не требуется. Это граница
 исходников и тестов; production rollout устанавливается отдельным evidence.
@@ -180,7 +188,10 @@ immutable Project revisions. Отдельное создание каждой Fu
 команды задаются существующими normalized-input правилами ROUTING.md.
 
 Внутри Funnel next, on.event и on.command указывают локальные block keys; кнопка
-message.button направляет в локальный block после =>. Для перехода в другую
+Локальная цель `message.button` задаётся после `=>` и может отсутствовать.
+Вход по ключу задаётся `on.callback(key: ...)` в блоке назначения. См.
+[пример](examples/callback-entry.c2) и [правила маршрутизации](ROUTING.md).
+Для явного локального перехода в другую
 Funnel используйте route funnel_key.block_key. Когда event/command/button должен
 перейти в другой раздел, направьте его сначала в локальный промежуточный блок с
 saveState: false, затем выполните route. В примере это sales.bridge и support.back.
@@ -199,3 +210,33 @@ Save или Publish не подразумевают Enable. При редакт�
 история продолжают существовать; этот текст не разрешает их удаление или migration.
 Для нового Project используйте Project-first путь, не собирайте его вручную
 из обязательных независимых исходников.
+
+## Медиа: подпись и inline-клавиатура
+
+`telegram.sendPhoto(fileId: ..., text: ...)` / `telegram.sendVideo(fileId: ..., content: ...)` отправляют одно сообщение с caption. `text` и `content` — альтернативы; content reference сохраняет format и подстановки DataFields. `message.button` непосредственно после photo/video/videoNote относится к этому же сообщению. `key`, `label`, `row` и прежние inline-layout limits действуют одинаково для текста и медиа. `telegram.sendVideoNote` допускает кнопки, но отвергает `text`/`content`: caption у видеокружочка отсутствует. FileId-only source совместим с прежним поведением.
+
+Caption photo/video ограничен 1024 Unicode codepoints после обработки поддержанного форматирования/entities и Telegram whitespace cleanup; это не JS UTF16 length и не количество grapheme clusters. Эмодзи вне BMP считается одним codepoint, ZWJ и combining sequences — несколькими. Статический текст проверяется при подготовке исходника/compile. DataField-подстановки проверяются после рендеринга до отправки; adapter повторно проверяет payload. Превышение возвращает `telegram_caption_too_long`, actualLength и maximumLength; оно не обрезается, не делится и не отправляется. Runtime failure связан с effect/блоком через existing ExecutionTrace; caption и значения полей в диагностику не копируются.
+
+Форматирование использует существующий safe subset `plain`, `telegram_html`, `telegram_markdown_v2`. HTML entities декодируются один раз; numeric entities обязаны задавать корректный Unicode scalar. Подпись с неизвестной фактической длиной не отвергается только из-за динамичности.
+
+### HTML-ссылки в `telegram_html`
+
+В `content` с `format: telegram_html` можно добавить ссылку с одним literal-атрибутом `href` в двойных кавычках. Значение должно быть абсолютным HTTP или HTTPS URL. Поддерживаются query-параметры, fragments, корректное percent encoding и Unicode в URL. Амперсанд в HTML-атрибуте записывайте как `&amp;`:
+
+```text
+content guide(
+  text: "<b>Забирай свой гайд!</b>\n\n<a href=\"https://example.com/guide?lang=ru&amp;from=bot#start\">Открыть гайд</a>",
+  format: telegram_html,
+  required: []
+)
+```
+
+Ссылка доступна в обычных сообщениях и в photo/video captions, если их content использует `telegram_html`. VideoNote не поддерживает caption. Внутри ссылки можно использовать существующие форматирующие теги, например `<b>`, `<i>`, `<u>`, `<s>` и `<tg-spoiler>`. Вложенные ссылки запрещены; `<code>`, `<pre>` и `<blockquote>` нельзя помещать внутрь ссылки или оборачивать ссылку в эти теги. Остальные теги и их допустимая вложенность подчиняются safe subset.
+
+Динамические переменные разрешены в видимом тексте ссылки: renderer экранирует их как HTML-текст, поэтому значение не может закрыть ссылку или добавить разметку. Подстановки внутри `href` не поддерживаются: URL должен быть literal в исходнике.
+
+В `href` не допускаются относительные URL и схемы кроме HTTP/HTTPS, включая `javascript:`, `data:`, `file:` и `tg:`. URL с credentials, некорректным percent encoding, управляющими символами или неподдерживаемым host также отклоняется. Разрешён только `href` с двойными кавычками; неизвестные атрибуты и обработчики событий, например `onclick`, запрещены. Некорректно вложенная разметка, незакрытый тег или незакрытая ссылка отклоняются валидатором.
+
+Copy-ready: [фото](examples/photo-caption-buttons.c2), [видео](examples/video-caption-buttons.c2), [видеокружочек](examples/video-note-buttons.c2). Пример ожидаемого диагностического отказа: [caption 1025](examples/negative/caption-too-long.c2); он намеренно не входит в positive examples.
+
+Подсчёт caption соответствует проверке `utf8_length(caption.text)` после parsing в [TDLib MessageContent](https://github.com/tdlib/td/blob/4c6377aa7386c39217878a9a56d581922ad37ca4/td/telegram/MessageContent.cpp#L5440). См. [Bot API sendPhoto](https://core.telegram.org/bots/api#sendphoto). Пробелы/LF в конце удаляются; leading whitespace до первой nonempty entity удаляется, внутри первой entity сохраняется. NBSP не является таким пробелом. Поддержан текущий safe formatting subset; неподдержанные теги/разметка отвергаются.

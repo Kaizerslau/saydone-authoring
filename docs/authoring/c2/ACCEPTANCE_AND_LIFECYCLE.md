@@ -28,7 +28,16 @@ patch и requirement-repair model loop не входят в CN-1E.
 
 ## Project-first workflow
 
-Одна immutable Project revision связывает полный source со всеми Funnel.
-Сохранение, проверка exact revision, применение/публикация и operational Enable
-остаются разными действиями. Новый authoring не требует отдельных source/version
-для каждого раздела. Legacy версии и attachments сохраняются для совместимости.
+Одна immutable Project revision связывает полный проверенный source со всеми
+Funnel. «Сохранить» записывает точный текст в отдельный durable draft и защищает
+более свежую запись от перезаписи. «Проверить» создаёт immutable revision после
+проверки синтаксиса, семантики, компиляции и всей исполняемой композиции
+`BotPackageV1 + exactEntries + runtimeFacts + routes`. В этой операции Telegram
+и Acceptance не требуются.
+
+«Опубликовать» проверяет свежесть и происхождение артефактов, права, Project,
+необходимые ресурсы, Integration, capabilities и commercial допуск. Сценарий
+Acceptance и Test deployment не входят в обязательные условия Project Publish.
+«Включить» выполняется отдельно с действующими operational guards. Инженерные
+сценарии по-прежнему используют контракт Acceptance V2. Legacy версии, attachments
+и их lifecycle сохраняются для совместимости.
