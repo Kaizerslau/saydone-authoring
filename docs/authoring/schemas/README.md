@@ -1,8 +1,5 @@
-# Машинные схемы
+# Машиночитаемые материалы
 
-Новые сценарии создаются как C2 source, а не как independently editable JSON
-schema. Машинные snapshots и runtime artifacts создаются платформой после
-проверки исходника и не публикуются как authoring contract.
+Для новых автоматизаций используйте [SayDone Script v1](../saydone-script-v1.md). Для существующего проекта C2 редактируйте [исходник C2](../c2/README.md). SayDone создаёт машинное представление из проверенного исходника.
 
-Historical V1 JSON schemas находятся в `legacy/v1-json` только для
-совместимости и migration.
+Схемы прежних JSON-пакетов перечислены в [разделе совместимости](../../../legacy/v1-json/README.md).

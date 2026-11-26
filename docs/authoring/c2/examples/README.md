@@ -1,8 +1,6 @@
 # Проверяемые примеры SayDone Language
 
-Эти файлы являются current copy-ready примерами SayDone Language. Каждый полный документ
-проходит production parser и семантическую проверку; examples с provider fact
-дополнительно используют текущий зарегистрированный registry seam.
+Открывайте файл целиком, чтобы начать с готового исходника C2. Примеры с Telegram используют зарегистрированные возможности канала. Отдельно отмечен пример, который должен отклоняться при проверке.
 
 - [start.c2](./start.c2) — минимальный provider-neutral сценарий нормализованного `/start`;
 - [minimal.c2](./minimal.c2) — минимальный source и `message.send`;
@@ -35,9 +33,16 @@
 - [telegram-direct-chat-id.c2](./telegram-direct-chat-id.c2) — `message.send`
   в literal либо DataField Telegram `chatId`.
 
-Во всех examples named calls находятся на одной строке. Они не содержат
-credentials, runtime IDs или provider payloads.
+Во всех примерах именованные вызовы записаны на одной строке. Учётные данные и идентификаторы исполнения заменены демонстрационными значениями там, где требуются параметры подключения.
 
-Media/callback: photo-caption-buttons.c2, video-caption-buttons.c2, video-note-buttons.c2, old-menu-callback.c2, qualified-callback.c2.
+## Медиа и обработка кнопок
+
+- [Фото с подписью и кнопками](photo-caption-buttons.c2).
+- [Видео с подписью и кнопками](video-caption-buttons.c2).
+- [Видеосообщение с кнопками](video-note-buttons.c2).
+- [Обработка ранее показанной кнопки](old-menu-callback.c2).
+- [Обработчик конкретного сообщения](qualified-callback.c2).
+- [Вход по ключу кнопки](callback-entry.c2).
+- [Негативный пример: слишком длинная подпись](negative/caption-too-long.c2).
 
 - [url-buttons.c2](./url-buttons.c2) — HTTPS URL-кнопка рядом с callback-кнопкой в одной строке.

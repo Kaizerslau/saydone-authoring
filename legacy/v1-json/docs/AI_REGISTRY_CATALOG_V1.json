@@ -3,45 +3,45 @@
   "primitives": {
     "entry": {
       "description": "Выбирает начальный логический блок.",
-      "input": "Статический ключ block.",
+      "input": "Фиксированный ключ блока.",
       "result": "Начальная точка маршрута.",
       "constraints": "Ключ обязан существовать.",
-      "documentationRef": "docs/authoring/reference/structure.md#structure",
-      "example": "docs/authoring/examples/simple-menu.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/structure.md#structure",
+      "example": "legacy/v1-json/examples/authoring-examples/simple-menu.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "command": {
       "description": "Маршрутизирует статическую команду.",
-      "input": "Команда и целевой block.",
-      "result": "Переход в указанный block.",
+      "input": "Команда и ключ целевого блока.",
+      "result": "Переход в указанный блок.",
       "constraints": "Ключ команды ограничен каноническим форматом.",
-      "documentationRef": "docs/authoring/reference/inputs-and-routing.md#routing",
-      "example": "docs/authoring/examples/minimal/routing.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/inputs-and-routing.md#routing",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/routing.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "fallback": {
       "description": "Задаёт маршрут для несовпавшего ввода.",
-      "input": "Целевой block.",
+      "input": "Ключ целевого блока.",
       "result": "Запасной переход.",
       "constraints": "Не заменяет точные маршруты.",
-      "documentationRef": "docs/authoring/reference/inputs-and-routing.md#routing",
-      "example": "docs/authoring/examples/minimal/routing.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/inputs-and-routing.md#routing",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/routing.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "DataField": {
-      "description": "Объявляет каноническое типизированное бизнес-поле.",
+      "description": "Объявляет поле данных с заданным типом.",
       "input": "key, label, scope, type, visibility и допустимые ограничения.",
       "result": "Поле, доступное проверяемым конструкциям.",
-      "constraints": "Тип, scope и специальные формы проверяются канонически.",
-      "documentationRef": "docs/authoring/reference/data-fields.md#data-fields",
-      "example": "docs/authoring/examples/minimal/typed-input.bundle.json",
-      "schema": "docs/authoring/schemas/data-field-catalog-v1.schema.json",
+      "constraints": "SayDone проверяет тип, область действия и формат значения.",
+      "documentationRef": "legacy/v1-json/docs/reference/data-fields.md#data-fields",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/typed-input.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/data-field-catalog-v1.schema.json",
       "contract": "DataFieldCatalogV1",
       "verification": "canonical_preview_all_gates",
       "repair": "data-field"
@@ -51,9 +51,9 @@
       "input": "Тип ввода, DataField и маршруты успеха/ошибки.",
       "result": "Типизированное значение и переход.",
       "constraints": "Тип ввода обязан совпадать с DataField.",
-      "documentationRef": "docs/authoring/reference/inputs-and-routing.md#typed-inputs",
-      "example": "docs/authoring/examples/minimal/typed-input.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/inputs-and-routing.md#typed-inputs",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/typed-input.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
@@ -62,9 +62,9 @@
       "input": "Ограниченный Conditions AST.",
       "result": "Логическое значение для маршрута или RuleSet.",
       "constraints": "Нет выражений, побочных действий и неявных преобразований.",
-      "documentationRef": "docs/authoring/reference/logic.md#conditions",
-      "example": "docs/authoring/examples/minimal/logic.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#conditions",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/logic.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
@@ -73,31 +73,31 @@
       "input": "Точные поля first_match, rules и otherwise.",
       "result": "Значение записываемого DataField либо точный результат no_match.",
       "constraints": "Статический каталог без действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#rule-sets",
-      "example": "docs/authoring/examples/minimal/logic.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#rule-sets",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/logic.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "Subflow": {
       "description": "Вызывает статический именованный подмаршрут.",
       "input": "Входы, выходы, entry, result и blocks.",
-      "result": "Возврат в сохраняемое продолжение.",
+      "result": "Возврат в блок с сохраняемым состоянием.",
       "constraints": "Нет рекурсии, динамических целей и косвенных вызовов.",
-      "documentationRef": "docs/authoring/reference/logic.md#subflows",
-      "example": "docs/authoring/examples/minimal/logic.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#subflows",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/logic.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "SafeTransform": {
-      "description": "Вычисляет чистое значение зарегистрированной операцией.",
+      "description": "Вычисляет значение с помощью одной из доступных операций.",
       "input": "Операция и литеральные либо $from аргументы.",
       "result": "Типизированное значение.",
       "constraints": "Только каталог V1, без вложенности и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms",
-      "example": "docs/authoring/examples/minimal/logic.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/logic.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
@@ -106,9 +106,9 @@
       "input": "Формат, текст, переменные и необязательный asset.",
       "result": "Зарегистрированный элемент сообщения.",
       "constraints": "Переменные и asset должны быть объявлены.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#content",
-      "example": "docs/authoring/examples/simple-menu.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#content",
+      "example": "legacy/v1-json/examples/authoring-examples/simple-menu.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
@@ -117,64 +117,64 @@
       "input": "choice, url, request_contact или request_location.",
       "result": "Публичное действие интерфейса.",
       "constraints": "Нельзя смешивать несовместимые раскладки.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#content",
-      "example": "docs/authoring/examples/simple-menu.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#content",
+      "example": "legacy/v1-json/examples/authoring-examples/simple-menu.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "HTTP": {
       "description": "Объявляет контролируемый HTTP-ресурс.",
-      "input": "Статический endpoint, метод, mappings и ссылка на credential.",
+      "input": "Фиксированный адрес, метод, соответствия полей и ссылка на учётные данные.",
       "result": "Типизированные DataField из ответа.",
       "constraints": "Только https и ограниченная форма запроса/ответа.",
-      "documentationRef": "docs/authoring/reference/http.md#http-resources",
-      "example": "docs/authoring/examples/minimal/http.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/http.md#http-resources",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/http.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "start_payload": {
       "description": "Связывает статический параметр запуска с block.",
-      "input": "Ограниченный token и block.",
+      "input": "Допустимый параметр запуска и ключ блока.",
       "result": "Начальный маршрут.",
       "constraints": "Нет динамических параметров или произвольного payload.",
-      "documentationRef": "docs/authoring/reference/inputs-and-routing.md#start-payloads",
-      "example": "docs/authoring/examples/minimal/routing.bundle.json",
-      "schema": "docs/authoring/schemas/bot-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/inputs-and-routing.md#start-payloads",
+      "example": "legacy/v1-json/examples/authoring-examples/minimal/routing.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-spec-v1.schema.json",
       "contract": "BotSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "acceptance": {
       "description": "Описывает проверяемые сценарии поведения.",
       "input": "BotAcceptanceSpecV1 scenarios и steps.",
-      "result": "Каноническое сценарное доказательство.",
+      "result": "Результат проверки ожидаемого поведения.",
       "constraints": "Все ссылки должны разрешаться в Bundle.",
-      "documentationRef": "docs/authoring/reference/acceptance-and-qualification.md#acceptance",
-      "example": "docs/authoring/examples/simple-menu.bundle.json",
-      "schema": "docs/authoring/schemas/bot-acceptance-spec-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/acceptance-and-qualification.md#acceptance",
+      "example": "legacy/v1-json/examples/authoring-examples/simple-menu.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/bot-acceptance-spec-v1.schema.json",
       "contract": "BotAcceptanceSpecV1",
       "verification": "canonical_preview_all_gates"
     },
     "qualification": {
       "description": "Связывает требования со сценарными доказательствами.",
       "input": "Объект qualification текущего Bundle.",
-      "result": "Итог canonical qualify gate.",
-      "constraints": "Точная семантика проверяется поздним каноническим gate.",
-      "documentationRef": "docs/authoring/reference/acceptance-and-qualification.md#acceptance",
-      "example": "docs/authoring/examples/simple-menu.bundle.json",
-      "schema": "docs/authoring/schemas/saydone-authoring-bundle-v1.schema.json",
+      "result": "Результат проверки покрытия требований.",
+      "constraints": "SayDone проверяет требования после выполнения приёмочных сценариев.",
+      "documentationRef": "legacy/v1-json/docs/reference/acceptance-and-qualification.md#acceptance",
+      "example": "legacy/v1-json/examples/authoring-examples/simple-menu.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/saydone-authoring-bundle-v1.schema.json",
       "contract": "qualification",
       "verification": "canonical_preview_all_gates"
     },
     "Bundle": {
-      "description": "Передаёт полный самостоятельный набор authoring-артефактов.",
+      "description": "Передаёт полное описание бота со всеми обязательными разделами.",
       "input": "botSpec, dataFields, acceptance и qualification.",
-      "result": "Точный снимок исходного описания для preview.",
+      "result": "Версия исходного описания для предварительной проверки.",
       "constraints": "Не содержит доверенных полномочий, сгенерированных IDs или значений учётных данных.",
-      "documentationRef": "docs/authoring/reference/bundle-patch-repair.md#bundle-patch-repair",
-      "example": "docs/authoring/examples/simple-menu.bundle.json",
-      "schema": "docs/authoring/schemas/saydone-authoring-bundle-v1.schema.json",
+      "documentationRef": "legacy/v1-json/docs/reference/bundle-patch-repair.md#bundle-patch-repair",
+      "example": "legacy/v1-json/examples/authoring-examples/simple-menu.bundle.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/saydone-authoring-bundle-v1.schema.json",
       "contract": "SayDoneAuthoringBundleV1",
       "verification": "canonical_preview_all_gates",
       "repair": "entry"
@@ -183,10 +183,10 @@
       "description": "Вносит ограниченное изменение в точный снимок исходного описания.",
       "input": "baseRevision, baseChecksum и от 1 до 64 changes.",
       "result": "Новый Bundle после повторной полной проверки.",
-      "constraints": "Не подтверждает lifecycle и закрыто отклоняется при несовпадении базы.",
-      "documentationRef": "docs/authoring/reference/bundle-patch-repair.md#bundle-patch-repair",
+      "constraints": "SayDone отклоняет исправление, если исходное описание изменилось. Подтверждение выполняется отдельно.",
+      "documentationRef": "legacy/v1-json/docs/reference/bundle-patch-repair.md#bundle-patch-repair",
       "example": "docs/authoring/examples/repairs/entry.patch.json",
-      "schema": "docs/authoring/schemas/saydone-authoring-patch-v1.schema.json",
+      "schema": "legacy/v1-json/schemas/authoring-schemas/saydone-authoring-patch-v1.schema.json",
       "contract": "SayDoneAuthoringPatchV1",
       "verification": "actual_base_binding_and_apply",
       "repair": "entry"
@@ -199,7 +199,7 @@
       "input": "assetId, необязательный productKey, description, amount, currency и assetSnapshot.",
       "result": "Событие ORDER_CREATED либо ORDER_CREATE_FAILED.",
       "constraints": "Только статический JSON-ввод зарегистрированной формы.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#call-operations"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#call-operations"
     },
     "CREATE_CHECKOUT": {
       "capability": "billing.checkouts",
@@ -207,7 +207,7 @@
       "input": "paymentAccountKey и checkoutType.",
       "result": "Событие CHECKOUT_CREATED либо CHECKOUT_CREATE_FAILED; позднее возможно платёжное событие.",
       "constraints": "checkoutType ограничен опубликованным перечислением.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#call-operations"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#call-operations"
     },
     "DELIVER_ASSET": {
       "capability": "files.deliver_asset",
@@ -215,7 +215,7 @@
       "input": "purchaseIntentId, orderId, paymentId, assetId, identityId и transportIntegrationId.",
       "result": "Событие ASSET_DELIVERED либо ASSET_DELIVERY_FAILED.",
       "constraints": "Все идентификаторы передаются как статические значения исходного описания.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#call-operations"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#call-operations"
     },
     "INITIATE_CLOSED_CLUB_PURCHASE": {
       "capability": "closed-club.purchase",
@@ -223,23 +223,23 @@
       "input": "clubKey и offerKey.",
       "result": "События CLOSED_CLUB_PURCHASE_* и CLOSED_CLUB_CHECKOUT_*.",
       "constraints": "Доступна только зарегистрированная операция без произвольного вызова модуля.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#call-operations"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#call-operations"
     },
     "ADD_CURRENT_USER_TO_SEGMENT": {
       "capability": "broadcasts.segments",
       "description": "Добавляет текущего пользователя в сегмент рассылок.",
       "input": "segmentKey.",
-      "result": "Запрос эффекта без публичного события результата.",
+      "result": "Запрос на изменение состава сегмента. Публичного события о результате нет.",
       "constraints": "Меняется только членство текущего пользователя.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#call-operations"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#call-operations"
     },
     "REMOVE_CURRENT_USER_FROM_SEGMENT": {
       "capability": "broadcasts.segments",
       "description": "Удаляет текущего пользователя из сегмента рассылок.",
       "input": "segmentKey.",
-      "result": "Запрос эффекта без публичного события результата.",
+      "result": "Запрос на изменение состава сегмента. Публичного события о результате нет.",
       "constraints": "Меняется только членство текущего пользователя.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#call-operations"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#call-operations"
     },
     "HTTP_REQUEST": {
       "capability": "http.egress",
@@ -247,7 +247,7 @@
       "input": "resourceKey.",
       "result": "Сопоставленные поля ответа записываются по контракту ресурса.",
       "constraints": "Произвольные URL, заголовки и учётные данные во вводе запрещены.",
-      "documentationRef": "docs/authoring/reference/http.md#http-call"
+      "documentationRef": "legacy/v1-json/docs/reference/http.md#http-call"
     }
   },
   "events": {
@@ -256,96 +256,96 @@
       "description": "Заказ успешно создан.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "ORDER_CREATE_FAILED": {
       "capability": "billing.orders",
       "description": "Создание заказа завершилось ошибкой.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "CHECKOUT_CREATED": {
       "capability": "billing.checkouts",
       "description": "Платёжная сессия успешно создана.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "CHECKOUT_CREATE_FAILED": {
       "capability": "billing.checkouts",
       "description": "Создание платёжной сессии завершилось ошибкой.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "PAYMENT_SUCCEEDED": {
       "capability": "billing.checkouts",
       "description": "Оплата подтверждена.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "PAYMENT_REQUIRES_RECONCILIATION": {
       "capability": "billing.checkouts",
       "description": "Оплата требует сверки.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "ASSET_DELIVERED": {
       "capability": "files.deliver_asset",
       "description": "Материал успешно доставлен.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "ASSET_DELIVERY_FAILED": {
       "capability": "files.deliver_asset",
       "description": "Доставка материала завершилась ошибкой.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "CLOSED_CLUB_PURCHASE_INITIATED": {
       "capability": "closed-club.purchase",
       "description": "Покупка закрытого клуба начата.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "CLOSED_CLUB_PURCHASE_INITIATION_FAILED": {
       "capability": "closed-club.purchase",
       "description": "Запуск покупки закрытого клуба завершился ошибкой.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "CLOSED_CLUB_CHECKOUT_READY": {
       "capability": "closed-club.purchase",
       "description": "Платёжная сессия закрытого клуба готова.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "CLOSED_CLUB_CHECKOUT_FAILED": {
       "capability": "closed-club.purchase",
       "description": "Подготовка платёжной сессии закрытого клуба завершилась ошибкой.",
       "input": "Данные зарегистрированного результата модуля.",
       "result": "Запускает совпавший публичный обработчик on.event.",
-      "constraints": "Доступно только при объявленной требуемой capability; событие нельзя объявлять кнопкой или расписанием.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "constraints": "Для события требуется указанная возможность. Создать это событие кнопкой или расписанием нельзя.",
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     }
   },
   "capabilities": {
@@ -354,63 +354,63 @@
       "input": "Ключ контента и объявленные переменные.",
       "result": "Исходящее сообщение.",
       "constraints": "Только зарегистрированный контент и семантические действия.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#capabilities"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#capabilities"
     },
     "analytics.record_event": {
       "description": "Разрешает записывать бизнес-событие.",
       "input": "Статическое имя события и ограниченные свойства.",
       "result": "Запись бизнес-события.",
       "constraints": "Не является публичным событием результата модуля.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#capabilities"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#capabilities"
     },
     "jobs.schedule_event": {
       "description": "Разрешает планировать статическое событие.",
       "input": "Логический ключ, время и статический маршрут.",
-      "result": "Запланированное package-событие.",
+      "result": "Событие, которое SayDone запустит по расписанию.",
       "constraints": "Время и имя проходят канонические ограничения.",
-      "documentationRef": "docs/authoring/reference/structure.md#capabilities"
+      "documentationRef": "legacy/v1-json/docs/reference/structure.md#capabilities"
     },
     "billing.orders": {
       "description": "Разрешает операции и события заказов.",
       "input": "Ввод зарегистрированной операции заказа.",
       "result": "ORDER_CREATED либо ORDER_CREATE_FAILED.",
       "constraints": "Не открывает другие возможности Billing.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
     },
     "billing.checkouts": {
       "description": "Разрешает операции и события платёжных сессий.",
       "input": "Ввод зарегистрированной операции платёжной сессии.",
       "result": "Зарегистрированные события платёжной сессии и оплаты.",
       "constraints": "Не предоставляет платёжные полномочия вне authoring-контракта.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
     },
     "files.deliver_asset": {
       "description": "Разрешает доставку приобретённого материала.",
       "input": "Ввод зарегистрированной операции доставки.",
       "result": "ASSET_DELIVERED либо ASSET_DELIVERY_FAILED.",
       "constraints": "Не раскрывает идентификаторы файлов поставщика.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
     },
     "closed-club.purchase": {
       "description": "Разрешает зарегистрированный сценарий покупки закрытого клуба.",
       "input": "clubKey и offerKey.",
       "result": "Зарегистрированные CLOSED_CLUB_* события.",
       "constraints": "Не открывает внутреннюю конфигурацию клуба или оплаты.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
     },
     "broadcasts.segments": {
       "description": "Разрешает менять членство текущего пользователя в сегменте.",
       "input": "segmentKey.",
       "result": "Эффект изменения членства.",
       "constraints": "Нет произвольного управления пользователями или рассылками.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#capabilities"
     },
     "http.egress": {
       "description": "Разрешает контролируемый HTTP-выход через объявленные ресурсы.",
       "input": "resourceKey и значения объявленных DataField.",
       "result": "Типизированные сопоставленные поля ответа.",
       "constraints": "URL и учётные данные не передаются в call-вводе.",
-      "documentationRef": "docs/authoring/reference/http.md#http-call"
+      "documentationRef": "legacy/v1-json/docs/reference/http.md#http-call"
     }
   },
   "safeTransforms": {
@@ -423,7 +423,7 @@
       "input": "От 2 до 8 текстовых значений.",
       "result": "Значение типа text.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "uppercase": {
       "minArgs": 1,
@@ -434,7 +434,7 @@
       "input": "Одно текстовое значение.",
       "result": "Значение типа text.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "lowercase": {
       "minArgs": 1,
@@ -445,7 +445,7 @@
       "input": "Одно текстовое значение.",
       "result": "Значение типа text.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "coalesce": {
       "minArgs": 2,
@@ -456,7 +456,7 @@
       "input": "От 2 до 8 совместимых значений.",
       "result": "Значение типа target.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "url_encode": {
       "minArgs": 1,
@@ -467,7 +467,7 @@
       "input": "Одно текстовое значение.",
       "result": "Значение типа text.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "base64": {
       "minArgs": 1,
@@ -478,7 +478,7 @@
       "input": "Одно текстовое значение.",
       "result": "Значение типа text.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "round": {
       "minArgs": 1,
@@ -489,7 +489,7 @@
       "input": "Число и необязательное число знаков.",
       "result": "Значение типа number.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "add": {
       "minArgs": 2,
@@ -500,7 +500,7 @@
       "input": "Ровно два числа.",
       "result": "Значение типа number.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "subtract": {
       "minArgs": 2,
@@ -511,7 +511,7 @@
       "input": "Ровно два числа.",
       "result": "Значение типа number.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "multiply": {
       "minArgs": 2,
@@ -522,7 +522,7 @@
       "input": "Ровно два числа.",
       "result": "Значение типа number.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "divide": {
       "minArgs": 2,
@@ -533,7 +533,7 @@
       "input": "Ровно два числа; делитель не равен нулю.",
       "result": "Значение типа number.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "format_date": {
       "minArgs": 2,
@@ -544,7 +544,7 @@
       "input": "Дата и поддерживаемый формат.",
       "result": "Значение типа text.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "timestamp": {
       "minArgs": 1,
@@ -555,101 +555,101 @@
       "input": "Одно значение даты-времени.",
       "result": "Значение типа number.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     }
   },
   "diagnostics": {
     "authoring.bundle_version": {
       "description": "Версия Bundle не поддерживается.",
-      "documentationRef": "docs/authoring/reference/bundle-patch-repair.md#bundle-patch-repair"
+      "documentationRef": "legacy/v1-json/docs/reference/bundle-patch-repair.md#bundle-patch-repair"
     },
     "authoring.bundle_unknown_artifact": {
       "description": "Bundle содержит неизвестный артефакт.",
-      "documentationRef": "docs/authoring/reference/bundle-patch-repair.md#bundle-patch-repair"
+      "documentationRef": "legacy/v1-json/docs/reference/bundle-patch-repair.md#bundle-patch-repair"
     },
     "authoring.source_forbidden_field": {
       "description": "Исходное описание содержит запрещённое доверенное поле.",
-      "documentationRef": "docs/authoring/reference/bundle-patch-repair.md#bundle-patch-repair"
+      "documentationRef": "legacy/v1-json/docs/reference/bundle-patch-repair.md#bundle-patch-repair"
     },
     "authoring.source_plaintext_secret": {
       "description": "Исходное описание содержит значение, похожее на учётные данные.",
-      "documentationRef": "docs/authoring/reference/bundle-patch-repair.md#bundle-patch-repair"
+      "documentationRef": "legacy/v1-json/docs/reference/bundle-patch-repair.md#bundle-patch-repair"
     },
     "authoring.patch_stale_base": {
       "description": "Patch не связан с точным текущим снимком.",
-      "documentationRef": "docs/authoring/reference/bundle-patch-repair.md#bundle-patch-repair"
+      "documentationRef": "legacy/v1-json/docs/reference/bundle-patch-repair.md#bundle-patch-repair"
     },
     "authoring.patch_duplicate_target": {
       "description": "Patch неоднозначно изменяет одну цель несколько раз.",
-      "documentationRef": "docs/authoring/reference/bundle-patch-repair.md#bundle-patch-repair"
+      "documentationRef": "legacy/v1-json/docs/reference/bundle-patch-repair.md#bundle-patch-repair"
     },
     "botspec.schema_unknown_property": {
       "description": "BotSpec содержит неизвестное свойство.",
-      "documentationRef": "docs/authoring/reference/structure.md#structure"
+      "documentationRef": "legacy/v1-json/docs/reference/structure.md#structure"
     },
     "botspec.capability_unknown_event": {
       "description": "Обработчик ссылается на незарегистрированное публичное событие.",
-      "documentationRef": "docs/authoring/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
+      "documentationRef": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md#module-result-events"
     },
     "datafield.value_type": {
       "description": "Значение несовместимо с типом DataField.",
-      "documentationRef": "docs/authoring/reference/data-fields.md#data-fields"
+      "documentationRef": "legacy/v1-json/docs/reference/data-fields.md#data-fields"
     },
     "input.field_type_mismatch": {
       "description": "Типизированный ввод несовместим с целевым DataField.",
-      "documentationRef": "docs/authoring/reference/inputs-and-routing.md#typed-inputs"
+      "documentationRef": "legacy/v1-json/docs/reference/inputs-and-routing.md#typed-inputs"
     },
     "botspec.condition_shape": {
       "description": "Condition не соответствует ограниченной форме AST.",
-      "documentationRef": "docs/authoring/reference/logic.md#conditions"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#conditions"
     },
     "subflow.call_indirect_reference": {
       "description": "Маркер вызова Subflow достигнут косвенно.",
-      "documentationRef": "docs/authoring/reference/logic.md#subflows"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#subflows"
     },
     "subflow.call_invalid_continuation": {
       "description": "Продолжение Subflow не является допустимым сохраняемым блоком.",
-      "documentationRef": "docs/authoring/reference/logic.md#subflows"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#subflows"
     },
     "subflow.call_button_set": {
       "description": "Кнопка одновременно вызывает Subflow и записывает DataField.",
-      "documentationRef": "docs/authoring/reference/logic.md#subflows"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#subflows"
     },
     "subflow.typed_input_structural_target": {
       "description": "Типизированный ввод направлен в структурный блок Subflow.",
-      "documentationRef": "docs/authoring/reference/inputs-and-routing.md#typed-inputs"
+      "documentationRef": "legacy/v1-json/docs/reference/inputs-and-routing.md#typed-inputs"
     },
     "acceptance.unknown_block": {
       "description": "Приёмочный сценарий ссылается на неизвестный блок.",
-      "documentationRef": "docs/authoring/reference/acceptance-and-qualification.md#acceptance"
+      "documentationRef": "legacy/v1-json/docs/reference/acceptance-and-qualification.md#acceptance"
     },
     "compiler.lowering_ambiguous_text": {
       "description": "Текстовые маршруты одного приоритета пересекаются.",
-      "documentationRef": "docs/authoring/reference/inputs-and-routing.md#routing"
+      "documentationRef": "legacy/v1-json/docs/reference/inputs-and-routing.md#routing"
     },
     "content.variable_unregistered": {
       "description": "Переменная контента не зарегистрирована как DataField.",
-      "documentationRef": "docs/authoring/reference/content-and-actions.md#content"
+      "documentationRef": "legacy/v1-json/docs/reference/content-and-actions.md#content"
     },
     "transform.unknown_operation": {
       "description": "Операция SafeTransform отсутствует в каноническом каталоге.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "transform.input_type": {
       "description": "Аргументы SafeTransform несовместимы с операцией.",
-      "documentationRef": "docs/authoring/reference/logic.md#safe-transforms"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#safe-transforms"
     },
     "ruleset.unknown_reference": {
       "description": "Ссылка RuleSet отсутствует в статическом каталоге.",
-      "documentationRef": "docs/authoring/reference/logic.md#rule-sets"
+      "documentationRef": "legacy/v1-json/docs/reference/logic.md#rule-sets"
     },
     "trigger.start_payload": {
       "description": "Параметр запуска не является допустимым статическим маршрутом.",
-      "documentationRef": "docs/authoring/reference/inputs-and-routing.md#start-payloads"
+      "documentationRef": "legacy/v1-json/docs/reference/inputs-and-routing.md#start-payloads"
     },
     "http.endpoint": {
-      "description": "HTTP endpoint не соответствует публичной безопасной форме.",
-      "documentationRef": "docs/authoring/reference/http.md#http-resources"
+      "description": "Адрес HTTP-ресурса не соответствует допустимому формату.",
+      "documentationRef": "legacy/v1-json/docs/reference/http.md#http-resources"
     }
   }
 }

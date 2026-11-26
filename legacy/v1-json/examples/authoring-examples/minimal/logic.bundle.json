@@ -273,7 +273,7 @@
       "scenarios": [
         {
           "key": "qualified_application",
-          "description": "Static service choice, Subflow, typed input, transform, RuleSet, contact and CRM resource compose.",
+          "description": "Пользователь выбирает услугу, проходит подмаршрут с типизированным вводом, оставляет контакт, а данные преобразуются и отправляются в CRM по заданным правилам.",
           "steps": [
             {
               "type": "start",

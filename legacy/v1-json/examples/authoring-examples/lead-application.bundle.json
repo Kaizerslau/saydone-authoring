@@ -97,7 +97,7 @@
       "scenarios": [
         {
           "key": "qualified_application",
-          "description": "Static service choice, Subflow, typed input, transform, RuleSet, contact and CRM resource compose.",
+          "description": "Пользователь выбирает услугу, проходит подмаршрут с типизированным вводом, оставляет контакт, а данные преобразуются и отправляются в CRM по заданным правилам.",
           "steps": [
             { "type": "start", "payload": "promo" }, { "type": "processEffects" },
             { "type": "button", "block": "menu", "actionIndex": 0, "buttonIndex": 0 }, { "type": "expectBlock", "block": "service_selected" }, { "type": "processEffects" },
@@ -109,7 +109,7 @@
         },
         {
           "key": "ruleset_default_review",
-          "description": "RuleSet otherwise result takes the later fallback path.",
+          "description": "Если ни одно правило не сработало, результат otherwise приводит к запасному переходу.",
           "steps": [
             { "type": "start" }, { "type": "processEffects" }, { "type": "button", "block": "menu", "actionIndex": 0, "buttonIndex": 0 }, { "type": "text", "text": "continue" },
             { "type": "text", "text": "16" }, { "type": "expectBlock", "subflow": "qualify_service", "block": "age_gate" }, { "type": "text", "text": "continue" }, { "type": "expectBlock", "block": "contact" }, { "type": "processEffects" },
@@ -119,19 +119,19 @@
         },
         {
           "key": "command_specific_text_and_fallback",
-          "description": "Command, specific text before generic input and unmatched fallback stay bounded.",
+          "description": "Команда и точное совпадение текста проверяются до общего ввода. Если маршрут не найден, срабатывает запасной переход.",
           "steps": [
             { "type": "start" }, { "type": "command", "command": "help" }, { "type": "expectBlock", "block": "help" }, { "type": "processEffects" }, { "type": "expectNoPendingWork" }
           ]
         },
         {
           "key": "unmatched_fallback",
-          "description": "Unmatched ordinary text uses the explicit state fallback.",
+          "description": "Если текст не совпадает ни с одним вариантом, выполняется запасной переход блока.",
           "steps": [{ "type": "start" }, { "type": "text", "text": "unknown" }, { "type": "expectBlock", "block": "fallback" }, { "type": "processEffects" }, { "type": "expectNoPendingWork" }]
         },
         {
           "key": "input_retry_timeout",
-          "description": "Specific text route and timeout are bounded inside the static Subflow.",
+          "description": "Переход по точному тексту и переход по тайм-ауту выполняются внутри заданного подмаршрута.",
           "steps": [
             { "type": "start" }, { "type": "button", "block": "menu", "actionIndex": 0, "buttonIndex": 0 }, { "type": "text", "text": "continue" }, { "type": "expectBlock", "subflow": "qualify_service", "block": "ask_age" }, { "type": "processEffects" },
             { "type": "text", "text": "help" }, { "type": "expectBlock", "subflow": "qualify_service", "block": "ask_age" }, { "type": "processEffects" },
@@ -140,14 +140,14 @@
         },
         {
           "key": "alias_choice",
-          "description": "A button alias is a specific source route, not a generated callback ID.",
+          "description": "Псевдоним кнопки запускает заданный в описании переход без сгенерированного идентификатора обратного вызова.",
           "steps": [
             { "type": "start" }, { "type": "text", "text": "консультация" }, { "type": "expectBlock", "block": "service_selected" }, { "type": "processEffects" }, { "type": "expectNoPendingWork" }
           ]
         },
         {
           "key": "input_exhausted",
-          "description": "Two invalid typed replies take the bounded exhausted route.",
+          "description": "После двух ответов неверного типа выполняется переход для исчерпанных попыток.",
           "steps": [
             { "type": "start" }, { "type": "button", "block": "menu", "actionIndex": 0, "buttonIndex": 0 }, { "type": "text", "text": "continue" }, { "type": "expectBlock", "subflow": "qualify_service", "block": "ask_age" }, { "type": "processEffects" },
             { "type": "text", "text": "not-a-number" }, { "type": "expectBlock", "subflow": "qualify_service", "block": "ask_age" }, { "type": "processEffects" },

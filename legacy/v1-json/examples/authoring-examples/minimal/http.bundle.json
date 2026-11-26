@@ -98,7 +98,7 @@
       "scenarios": [
         {
           "key": "choose_consultation",
-          "description": "Business choice reaches its logical result.",
+          "description": "После выбора открывается ожидаемый блок.",
           "steps": [
             {
               "type": "start"
@@ -126,7 +126,7 @@
         },
         {
           "key": "choose_by_alias",
-          "description": "The authored text alias reaches the same business choice.",
+          "description": "Текстовый псевдоним запускает тот же переход, что и кнопка.",
           "steps": [
             {
               "type": "start"

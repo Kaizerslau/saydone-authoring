@@ -1,4 +1,12 @@
-# Приёмка V2 и lifecycle SayDone Language
+# Проверка и публикация исходника C2
+
+## Действия в редакторе проекта
+
+«Сохранить» записывает точный текст черновика и защищает более новую запись от перезаписи. «Проверить» проверяет синтаксис, значения, переходы и компилирует все воронки проекта. При успехе SayDone сохраняет неизменяемую версию. Для этой проверки подключение Telegram и сценарий Acceptance не нужны.
+
+«Опубликовать» проверяет, что версия актуальна, исходник соответствует результатам проверки, а у проекта есть необходимые права, подключения, ресурсы и коммерческий допуск. Сценарий Acceptance и тестовое развёртывание для публикации не обязательны. «Включить» запускает опубликованную автоматизацию отдельно, с повторной проверкой допуска. Прежние версии воронок и их связи с проектом сохраняются.
+
+## Сценарии приёмки Acceptance V2
 
 `BotAcceptanceSpecV2` привязан к exact `sourceRevision`, `sourceChecksum` и
 `semanticChecksum`. Он использует semantic input, optional registered provider
@@ -25,19 +33,3 @@ compiled package checksum. Persisted source revision неизменяема; edi
 `applyC2SourceReplacementV2` принимает только exact current
 revision/checksum и отклоняет stale source как `c2.patch_stale_source`. Fuzzy
 patch и requirement-repair model loop не входят в CN-1E.
-
-## Project-first workflow
-
-Одна immutable Project revision связывает полный проверенный source со всеми
-Funnel. «Сохранить» записывает точный текст в отдельный durable draft и защищает
-более свежую запись от перезаписи. «Проверить» создаёт immutable revision после
-проверки синтаксиса, семантики, компиляции и всей исполняемой композиции
-`BotPackageV1 + exactEntries + runtimeFacts + routes`. В этой операции Telegram
-и Acceptance не требуются.
-
-«Опубликовать» проверяет свежесть и происхождение артефактов, права, Project,
-необходимые ресурсы, Integration, capabilities и commercial допуск. Сценарий
-Acceptance и Test deployment не входят в обязательные условия Project Publish.
-«Включить» выполняется отдельно с действующими operational guards. Инженерные
-сценарии по-прежнему используют контракт Acceptance V2. Legacy версии, attachments
-и их lifecycle сохраняются для совместимости.

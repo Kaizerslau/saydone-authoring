@@ -3,43 +3,43 @@
   "sourceRepository": "Kaizerslau/saydone-authoring",
   "publicationSource": {
     "repository": "Kaizerslau/saydone",
-    "commit": "4d89e3648bf2b25b27dd5ec49832dd5f1e2b54b9"
+    "commit": "7dfdb1fdb46b33f60ff3e86f1f3481ea9f1cbea3"
   },
   "legacySource": {
     "repository": "Kaizerslau/saydone-authoring",
-    "manifestSha256": "3b1a935743c7bffcda1f7c496dd083108520135b542bdf4b6a8c983c19117a77",
+    "manifestSha256": "91490761b001b50acdb916ba75d4d07afffb51bb4fb4a944989f0d1b50c01f30",
     "files": 44
   },
   "files": [
     {
       "path": "AI_START_HERE.md",
-      "bytes": 734,
-      "sha256": "64a17e0114db142f47291efc41860c9ca6ea6d460365c0af9b474d9ee89df82d"
+      "bytes": 1724,
+      "sha256": "3db1f07bd16473e04ed35bf9cdde0d5455fe9dd52774c6b98d52aadfa8651198"
     },
     {
       "path": "docs/authoring/C2_PUBLICATION_PROVENANCE.md",
-      "bytes": 512,
-      "sha256": "7fb47bae6ab0eaf92bf8660c6dfd5f550a3a30e21275db0c91d6c4ae6e7de1f0"
+      "bytes": 435,
+      "sha256": "dcc96318c41cc2783933f65b234bc06a4f2bc74c759ad6e4fc82a31df3df1a6b"
     },
     {
       "path": "docs/authoring/c2/ACCEPTANCE_AND_LIFECYCLE.md",
-      "bytes": 3442,
-      "sha256": "ee58199c612cccdea363cbad3e16862d418da649e6cd73d01e1b6fabe532faa8"
+      "bytes": 3463,
+      "sha256": "94d93bbfe693e1ef67a8e6d0e548ec47d586f4c6b35c060278548cf815f57d2b"
     },
     {
       "path": "docs/authoring/c2/COMPLETENESS_MATRIX.json",
-      "bytes": 3530,
-      "sha256": "03a329634a54b87df56c7c6eb88b3418210a2fc8fe700384e0a22e5760602c33"
+      "bytes": 4122,
+      "sha256": "afdfbc56252a93f6f20b08a5c7fcd497ea9a9c8709efdab8ebd5c746006bf0f1"
     },
     {
       "path": "docs/authoring/c2/CORE_OPERATIONS.md",
-      "bytes": 9568,
-      "sha256": "3935d8d9fcf00b9cbd5a014352c38809a760bc112e1516b5f09512d97377f60a"
+      "bytes": 8695,
+      "sha256": "598db2305c49136fa1a9d465489ffb158e53cc8e98aa4a3a081feefe474cf02d"
     },
     {
       "path": "docs/authoring/c2/DATA_AND_INTEGRATIONS.md",
-      "bytes": 6054,
-      "sha256": "a22c0f7ab38bd58921ff09e1d6bd19496a4ac3ca9a0c3698c26160312ca9123c"
+      "bytes": 5710,
+      "sha256": "ac353239fad02a5f7269bdc92535f8cc2d9a825e5b9966c549ca9289acd3ad86"
     },
     {
       "path": "docs/authoring/c2/examples/analytics.c2",
@@ -113,8 +113,8 @@
     },
     {
       "path": "docs/authoring/c2/examples/README.md",
-      "bytes": 3638,
-      "sha256": "4aec3b31c9a55391151a9d1b49abf489d924adf5264aecdb06035be84b7f56bf"
+      "bytes": 4330,
+      "sha256": "3c4034fee7f17ea771c402895740b03c0021a031d49051ba9d2621c8a57374c5"
     },
     {
       "path": "docs/authoring/c2/examples/start.c2",
@@ -168,48 +168,48 @@
     },
     {
       "path": "docs/authoring/c2/LANGUAGE.md",
-      "bytes": 23396,
-      "sha256": "710ad7c15724d5c236aa1a4a905d33f6b3c07605161469108d077552f5367422"
+      "bytes": 22040,
+      "sha256": "ee3cf8f57d90d24cb958a04755d068d9a9ffdd2194e255c1c45c64932d5495aa"
     },
     {
       "path": "docs/authoring/c2/MACHINE_REFERENCE.md",
-      "bytes": 3851,
-      "sha256": "5bae133cb309e9d01868c9c97b6258bdd659147c8078b5662328fac447ab3fef"
+      "bytes": 4485,
+      "sha256": "035c66c4f0bbeb3e73ff05847dc69927e57c7d81d981036c19ec06ae20febc42"
     },
     {
       "path": "docs/authoring/c2/README.md",
-      "bytes": 6384,
-      "sha256": "e135fd853b50eb4a19bc9fde701bde2fa00ca3c8ebfe7719f97788d32ce9f1c2"
+      "bytes": 2710,
+      "sha256": "c0f5ca5207e1e038f36690449ddc5179ca52ab22261f8a8fcdb094411b83af92"
     },
     {
       "path": "docs/authoring/c2/ROUTING.md",
-      "bytes": 12148,
-      "sha256": "10afea279e9bd6e8f50ff3685076b3dee49511a4af13d19df68a457c052dc57d"
+      "bytes": 11383,
+      "sha256": "e52773d50be549340f115e87ccf14f7a97a7a27b701012726c29e457a1eaf187"
     },
     {
       "path": "docs/authoring/providers/telegram.md",
-      "bytes": 2539,
-      "sha256": "aebdbaea69e36fad21cef6a4b2cf21076a5544a9e704ac12db2f5a7f2bd4a95b"
+      "bytes": 2337,
+      "sha256": "777b09957cca19599a7f36757bb6f36530437e54cee904d96159c3197ce07f21"
     },
     {
       "path": "docs/authoring/saydone-script-v1.md",
-      "bytes": 30530,
-      "sha256": "7d23ea15049ebc9963d556b3d33a2faf771d3f72945c9c5734578598990060be"
+      "bytes": 39063,
+      "sha256": "ff76f615c026b4edd134daf2dfe955e6ce86211fd152da4476b5b9d3c09a26da"
     },
     {
       "path": "docs/authoring/schemas/README.md",
-      "bytes": 468,
-      "sha256": "1c38897dac509ba673f9d184ff20f1a164ad55a6619080043687149a12a3f8f8"
+      "bytes": 552,
+      "sha256": "2d9ffddea7812ffbbd9cd4047387f4c6f671a0e3f0b2165e45ffdcf05541d373"
     },
     {
       "path": "docs/authoring/script/examples.md",
-      "bytes": 4281,
-      "sha256": "35480bd743af6f296d4c361416f66b592c8413dfa5a5229b0652a37cf7b55b98"
+      "bytes": 5068,
+      "sha256": "8b60039dde09cc0f4cd3bf4f1988f2bb9216ae9c88e42197c6dbe08742cf792e"
     },
     {
       "path": "docs/authoring/script/index.json",
-      "bytes": 1344,
-      "sha256": "e1c90431d7785d0cf94d0a137a4f3bd1d9d0f4b4640e5a1e9dd27d3e5971bdff"
+      "bytes": 1549,
+      "sha256": "825aa3cdca17e3cbfafafb1740e94db0a02d961007d8dd5b1ae9255a233a6be2"
     },
     {
       "path": "legacy/v1-json/catalogs/AI_OPERATIONS_CATALOG_V1.json",
@@ -233,23 +233,23 @@
     },
     {
       "path": "legacy/v1-json/docs/AI_AUTHORING_MANIFEST_V1.json",
-      "bytes": 6363,
-      "sha256": "011659a6bc85c3f0b801a255c2502a2ff4158eaec44a42b8e5881225fd1d56bc"
+      "bytes": 6781,
+      "sha256": "8429ffa684f7a9fed121399f631966e76ccf555bd7371593c94d1c13bc07f363"
     },
     {
       "path": "legacy/v1-json/docs/AI_CAPABILITY_EVENT_OPERATION_INDEX_V1.md",
-      "bytes": 2927,
-      "sha256": "78cb2a056ff7a0bdd36909d3ff01d065f3e540718c9d9db01d00fbc680fad664"
+      "bytes": 2950,
+      "sha256": "83245a2779fb1ddc945b6c40d8c9fed2351ac5dbb973bf03bd522bb448a535f3"
     },
     {
       "path": "legacy/v1-json/docs/AI_PUBLIC_ERROR_CATALOG_V1.md",
-      "bytes": 8854,
-      "sha256": "0b8ff9554985940c095e328b915ff22e07e31992a12c87796bd079cd815175ac"
+      "bytes": 8707,
+      "sha256": "e7437efa7736305e911687ffe695b549dd1b09afcad6a19f7be5d752c7d003af"
     },
     {
       "path": "legacy/v1-json/docs/AI_REGISTRY_CATALOG_V1.json",
-      "bytes": 42770,
-      "sha256": "1338e998fb1bb04bd39b932dc39c924d5406ea26da95789149a3c424f9b7f0e0"
+      "bytes": 44148,
+      "sha256": "34194d6fc6680573544baab97a43d3b2a4707eec13df4e9af54318b04bdbcfa8"
     },
     {
       "path": "legacy/v1-json/docs/AI_START_HERE_V1.md",
@@ -258,73 +258,73 @@
     },
     {
       "path": "legacy/v1-json/docs/AI_START_HERE.md",
-      "bytes": 2825,
-      "sha256": "cf3ac370d5f6fe7e0396d3bdba0f8891a19de8096315f400b2cdd8378e16461a"
+      "bytes": 2875,
+      "sha256": "3ae8f80eaecbd3ad80b8393a72b831d0fc533a6b93ee0baf90f174e4a2bae948"
     },
     {
       "path": "legacy/v1-json/docs/AUTHORING_CHAT_PROTOCOL_V1.md",
-      "bytes": 6138,
-      "sha256": "d1f05ef7abe9e5fe6762b6237396eb3b0a6f05d5877694ca9af7dccf8f83c3a4"
+      "bytes": 5968,
+      "sha256": "a92a0d0d6a368f957ba1d5e8f7dd7c93d07042e3f58f2dfa52c5bd28ea5a8690"
     },
     {
       "path": "legacy/v1-json/docs/AUTHORING_PRIMITIVES_V1.md",
-      "bytes": 1157,
-      "sha256": "815855559f755b45abb34068a7a613436bfb5ef0d0f379481e6c7b524b76ab6c"
+      "bytes": 1163,
+      "sha256": "235665b111278c28113d5d9eccbdaf92e4c9ad3c2ac0832db4455a654644faeb"
     },
     {
       "path": "legacy/v1-json/docs/reference/acceptance-and-qualification.md",
-      "bytes": 1856,
-      "sha256": "89fbd6247f9d13ccb8a317a1540c942bee4fa87a7ca5e051e0e90eb49873b266"
+      "bytes": 1790,
+      "sha256": "821684409d7110e8c8a6a6deef04e3c2a84009726b56868d9ce70a0083ecd436"
     },
     {
       "path": "legacy/v1-json/docs/reference/bundle-patch-repair.md",
-      "bytes": 2460,
-      "sha256": "43dd73f646e31a187412085daffffa5319c6eab8111b1b88b5532ac02cf1cfeb"
+      "bytes": 2435,
+      "sha256": "7c4ba3f7d79fd4243e6a00496075aeb702ed6354bf901a8f3f37144c49ddce0f"
     },
     {
       "path": "legacy/v1-json/docs/reference/content-and-actions.md",
-      "bytes": 2221,
-      "sha256": "c95dca707f6dbf9ec52226849136647284ba26f81a81144db62cd8dd61e6eca8"
+      "bytes": 2332,
+      "sha256": "afdee93a7b3201a35986371d8988238b9a00138081556f19127b29ee19fe1cd3"
     },
     {
       "path": "legacy/v1-json/docs/reference/data-fields.md",
-      "bytes": 1709,
-      "sha256": "45fc06f1e839ec520160d0fdd18ed59d8ce5f1afd1dfc6f6318bb9573229f38a"
+      "bytes": 1719,
+      "sha256": "28fc22f68f7409a549d8cfa18fbd969638bd82a1ecfda6096013b725312acc1a"
     },
     {
       "path": "legacy/v1-json/docs/reference/http.md",
-      "bytes": 2328,
-      "sha256": "5f7a9ac25c407df662dc7f53f71e29aca50fd7731309c711e0297260bab173e8"
+      "bytes": 2368,
+      "sha256": "c6cfe4dbadf9ca73ca50424766d7a4473aa93c4c323f61b025a794c47b5d3b34"
     },
     {
       "path": "legacy/v1-json/docs/reference/inputs-and-routing.md",
-      "bytes": 2562,
-      "sha256": "44cd1551b206d16428b658e887740a607653a538d18487fc8cf37ef67484dec7"
+      "bytes": 2671,
+      "sha256": "7051b44578f6db7816ca35d7cc27b5eeb77dc31b4ce97fad83a64324deb66e5b"
     },
     {
       "path": "legacy/v1-json/docs/reference/logic.md",
-      "bytes": 3505,
-      "sha256": "c73b9573b213cb41e2bd84f66dc13233de837ca5f0595b3aa19d47274e7037b3"
+      "bytes": 3790,
+      "sha256": "c42ec6eda6fed0fac3891221f4d70387876225db2624cb2747c59cf177e168ba"
     },
     {
       "path": "legacy/v1-json/docs/reference/README.md",
-      "bytes": 2076,
-      "sha256": "f4c0f6fa6893561473bcc99e4a7eb1ba60ec7ecee1b5ed99b53dd0e6a43b9560"
+      "bytes": 1565,
+      "sha256": "d1f6783dc4d469b7be7af1e0974e2a0de73e5fe83be590c3238b15771a7c16c0"
     },
     {
       "path": "legacy/v1-json/docs/reference/structure.md",
-      "bytes": 2022,
-      "sha256": "ddedbb3cc7cab7e46d17374fe08fdb17b1829cf2bd5334b9ded071326c6ae00b"
+      "bytes": 1993,
+      "sha256": "f35e0613d0e778e49bd902d35156451c063f3405092479c3d283b925bec3abe3"
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/COMPLETENESS_MATRIX_V1.json",
-      "bytes": 3453,
-      "sha256": "0fb9a2aa820387b1a0c969b5d33a15853bbb23b855d2b39db5353eccbd8b66fb"
+      "bytes": 3757,
+      "sha256": "bf2af67b9d585de985144b8f033bf8df2040de46526dca4e16b3e70f4db0fc5f"
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/lead-application.bundle.json",
-      "bytes": 12137,
-      "sha256": "1e730f11aae69f2db80adfe81a9d777a8f4c7b2ea51e76c5eccb089051498749"
+      "bytes": 12969,
+      "sha256": "53924a7f9584fe373f19d3f5eb8f193c099df9255be3a8ec01ecdb132106b6e3"
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/lead-application.patch.template.json",
@@ -333,18 +333,18 @@
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/minimal/http.bundle.json",
-      "bytes": 4392,
-      "sha256": "8a6bb599e36de6fffd4510860b387af13d8897797fdae25f20fc560220eeef8a"
+      "bytes": 4475,
+      "sha256": "fbfc9aec0fc8c2ffee1671d6cc60e9907f88e58e5f4a26c2a99b8bc3cc0012b3"
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/minimal/logic.bundle.json",
-      "bytes": 8907,
-      "sha256": "b9ac827624fe72bc2422c459f4b5666d3f1b8fa8087acbd82f10f2a9661c1e43"
+      "bytes": 9101,
+      "sha256": "f30efc97d3258a3b770507ddb57fca5807d3984ee05758eb16c59437a1c4ed84"
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/minimal/routing.bundle.json",
-      "bytes": 5681,
-      "sha256": "d2a09bc8eae2c5fa2e7437ea1ec87376a0b14a65e938041c55e992f3a9ecb932"
+      "bytes": 5874,
+      "sha256": "45982434d691aa7c72827ce391ef9b44c841abaa79b476d845ba8fe6786c4873"
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/minimal/typed-input.bundle.json",
@@ -353,8 +353,8 @@
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/README.md",
-      "bytes": 2980,
-      "sha256": "ecc3d45162b1faccf4bc0e6dd30cba7b26a2ea146ef9d4d997919a8acdaa93c2"
+      "bytes": 2512,
+      "sha256": "dcc382e74269dcb8af15918e48668ecbfa937164ec6a0b6a09bab4870ba7b706"
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/schedule-cancel.fragment.json",
@@ -363,8 +363,8 @@
     },
     {
       "path": "legacy/v1-json/examples/authoring-examples/simple-menu.bundle.json",
-      "bytes": 2154,
-      "sha256": "a0147098c1cc04c2f32e10cccbc46de57bac3b1f7cbb4f7bc5daf6ff9252782d"
+      "bytes": 2237,
+      "sha256": "5474847d21985093740867d81209dabfa99587840cacbe12e56dc1fd7a80ed47"
     },
     {
       "path": "legacy/v1-json/examples/operations-examples/choice-subflow.operations.json",
@@ -393,8 +393,8 @@
     },
     {
       "path": "legacy/v1-json/README.md",
-      "bytes": 515,
-      "sha256": "27b97da6487279e5951c239053ec2261b29fd7038b2ff33c7b0ca8f33a1afb89"
+      "bytes": 4048,
+      "sha256": "770bf0b084860ec3d854af613e5b52e907d7c32945ddfea7d6f85cc611be64cb"
     },
     {
       "path": "legacy/v1-json/schemas/authoring-schemas/bot-acceptance-spec-v1.schema.json",
@@ -413,8 +413,8 @@
     },
     {
       "path": "legacy/v1-json/schemas/authoring-schemas/README.md",
-      "bytes": 2194,
-      "sha256": "4bd78d20cb38bc24da7fb17e2b0e0779a309ec6687b32c30aed9c5777bb1b550"
+      "bytes": 1669,
+      "sha256": "fd57eb88bd9ae7f70827c801a370635463df5082eea3d30207e292161567f32f"
     },
     {
       "path": "legacy/v1-json/schemas/authoring-schemas/saydone-authoring-bundle-v1.schema.json",
@@ -433,13 +433,13 @@
     },
     {
       "path": "llms.txt",
-      "bytes": 301,
-      "sha256": "fdf668b0d5adadcbfbe3712fc9a1517dd4131b2f8c3f6516d2ae30c12268b940"
+      "bytes": 675,
+      "sha256": "a7314e331efe10b02c9348da91c53ff9ed9f5a5f79a3c86ad19084895722f6f8"
     },
     {
       "path": "README.md",
-      "bytes": 474,
-      "sha256": "464b94e0408473c1c22aff2f8c82cf84908992afa37b36ea749c26f0f0e74227"
+      "bytes": 2217,
+      "sha256": "30344f25847d17c48ed5c6d3093109a848d2aa8d883f69db30ed2bdcd83c5d20"
     }
   ]
 }

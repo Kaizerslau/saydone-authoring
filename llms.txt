@@ -1,5 +1,13 @@
 # SayDone Script v1
 
-- Начало работы: [AI_START_HERE.md](AI_START_HERE.md)
-- Справочник Script v1: [docs/authoring/saydone-script-v1.md](docs/authoring/saydone-script-v1.md)
-- Существующие C2 проекты: [docs/authoring/c2/README.md](docs/authoring/c2/README.md)
+> Документация для создания автоматизаций в SayDone. Для нового проекта используйте полный исходник Script v1.
+
+- [Как подготовить исходник с помощью ИИ](AI_START_HERE.md)
+- [Руководство по языку](docs/authoring/saydone-script-v1.md)
+- [Полные примеры](docs/authoring/script/examples.md)
+- [Указатель операций](docs/authoring/script/index.json)
+
+## Совместимость
+
+- [SayDone Language C2](docs/authoring/c2/README.md)
+- [Прежний JSON-формат V1](legacy/v1-json/README.md)

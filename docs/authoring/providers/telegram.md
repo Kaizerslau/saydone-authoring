@@ -1,30 +1,13 @@
-# Telegram capability boundary
+# Telegram в сценариях C2
 
-Telegram является текущим provider-specific contract только там, где C2 явно
-использует зарегистрированный provider fact. Обычные `external.route`,
-`input.capture`, `on.text` и `message.button` provider-neutral.
+Обычные `external.route`, `input.capture`, `on.text` и `message.button` не требуют специальных данных Telegram. Если маршрут должен срабатывать только на подтверждённую Telegram-команду, используйте зарегистрированные `fact`, `factVersion` и `factValue`. Нормализованный `/start` обрабатывается как обычный внешний вход и сам по себе не перезапускает сценарий. [Настройка маршрутов](../c2/ROUTING.md)
 
-Исключение — `input.capture(type: telegram_update, ...)`: оно принимает один
-already-normalized Telegram message update (text/contact/media) и сохраняет
-его raw JSON в text DataField в пределах 4096 символов. Это не generic JSON
-input и не доступ к callback/update other types. `telegram.sendPhoto`,
-`telegram.sendVideo`, `telegram.sendVideoNote` принимают literal file_id
-через требуемую `telegram.file_id_media` capability; assets, URL, file bytes и
-provider credentials в C2 source не допускаются.
+## Сохранение входящего сообщения
 
-Нормализованный `/start` является ordinary external input, а не специальным
-`START` или неявным restart. Для Telegram-specific command fact используйте
-только form из [маршрутизации](../c2/ROUTING.md), включая exact registered
-`fact`, `factVersion` и `factValue`. Не придумывайте provider facts, callback
-payload или credentials.
+`input.capture(type: telegram_update, ...)` принимает одно нормализованное входящее сообщение с текстом, контактом, фото, видео или видеосообщением. SayDone сохраняет JSON сообщения в текстовом поле объёмом до 4096 символов. Нажатия кнопок и другие типы обновлений сюда не входят. [Пример с командой `/hook`](../c2/examples/telegram-update-capture.c2)
 
-Этот набор не заявляет поддержку VK, Instagram или иных provider adapters.
+## Медиа и кнопки
 
-Для photo/video используйте один media call с text/content и последующими message.button. Для авторизованной старой choice-кнопки можно объявить один on.callback, действующий в активной композиции. См. LANGUAGE.md и ROUTING.md.
+Для `telegram.sendPhoto`, `telegram.sendVideo` и `telegram.sendVideoNote` укажите строковый идентификатор файла Telegram и настройте подключение с возможностью `telegram.file_id_media`. В исходник нельзя помещать содержимое файла, URL вместо идентификатора или учётные данные подключения.
 
-Для обычной ссылки используйте `message.button(label: "Открыть сайт", url: "https://example.com")` без перехода. Ссылка может быть рядом с callback-кнопкой; пример — `examples/url-buttons.c2`.
-
-Команда `/hook` переводит в ожидание следующего Telegram message update. Пример
-возвращает сохранённый JSON без добавления текста, включая фактические данные
-фото или видео, в пределах действующего лимита 4096 символов.
-[telegram-update-capture.c2](../c2/examples/telegram-update-capture.c2).
+Для фото и видео можно указать `text` или `content` и добавить кнопки командой `message.button`. Кнопка с обычной HTTPS-ссылкой задаётся без перехода. Чтобы обработать нажатие ранее доставленной кнопки с действующим допуском, объявите `on.callback` для её ключа. [Операции и ограничения](../c2/LANGUAGE.md) · [Пример кнопки со ссылкой](../c2/examples/url-buttons.c2)

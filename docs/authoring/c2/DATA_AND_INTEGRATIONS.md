@@ -1,22 +1,15 @@
 # Поля данных, правила, HTTP и расписания SayDone Language
 
-`field` объявляет logical DataField с `type`, `scope` и `label`; для text
-допустим `format: email` или `format: phone`. `input.capture` сохраняет
-проверенный inbound scalar в writable flow/user поле; type/format должны
-совпадать с выбранным видом ввода. Подробнее — [LANGUAGE](LANGUAGE.md#базовый-диалог).
-Операции
-`data.set`/`data.unset`, RuleSet `resultField` и HTTP response mappings ссылаются
-только на logical field key. Unknown field отклоняется при семантической проверке.
+`field` объявляет поле данных с `type`, `scope` и `label`. Для `text` можно указать `format: email` или `format: phone`. `input.capture` сохраняет проверенное значение в поле `flow` или `user`, если тип и формат соответствуют виду ввода. [Базовый диалог](LANGUAGE.md#базовый-диалог)
+
+`data.set`, `data.unset`, `resultField` и сохранение HTTP-ответа используют ключ объявленного поля. Проверка отклоняет неизвестный ключ.
 
 `ruleset` использует bounded Conditions и `first_match` semantics существующего
 compiler. Его `resultField` записывает сам `rules.apply`: тот же field нельзя
 заранее записывать вручную в одной transient transition chain. SayDone Language не добавляет
 произвольный expression evaluator.
 
-Внутри блока data-producing операции `data.set`, `data.unset`, `rules.apply` и
-`schedule.cancel` записываются до effect-producing `message.send`,
-`schedule.create`, `http.request` и `analytics.track`. Это сохраняет deterministic action phases
-существующего runtime contract.
+Внутри блока ставьте `data.set`, `data.unset`, `rules.apply` и `schedule.cancel` перед `message.send`, `schedule.create`, `http.request` и `analytics.track`. В этом порядке переход сначала обновляет данные, а затем подготавливает внешние действия.
 
 `http` объявляет method, endpoint, idempotency, optional credential reference и
 body mappings. `http.request` создаёт существующий typed effect, а `http.save`
@@ -28,14 +21,9 @@ body mappings. `http.request` создаёт существующий typed effe
 stable target и independent timer lineage. `schedule.cancel` использует тот же
 logical schedule ID. Автоматического DataField snapshot/capture нет.
 
-Provider overlay применяется лишь к действительно уникальному формату или
-поведению. Полный provider capability catalog, Telegram pack и другие provider
-descriptors относятся к CN-1F и здесь не определяются.
+## События аналитики
 
-## Явные аналитические события
-
-Разработчик размещает `analytics.track` в выбранных блоках. Автоматического
-учёта посещений каждого блока нет:
+Добавьте `analytics.track` в блоки, где нужно записать событие. Само посещение блока события не создаёт.
 
 ```text
 analytics.track(event: "lead_progress", properties: [step:"qualified"], fields: [lead_score:score])

@@ -31,7 +31,7 @@
           "content"
         ],
         "captionSourceMaxCount": 1,
-        "buttons": "following message.button"
+        "buttons": "Последующие команды message.button относятся к этому сообщению"
       },
       "telegram.sendVideo": {
         "required": [
@@ -42,24 +42,24 @@
           "content"
         ],
         "captionSourceMaxCount": 1,
-        "buttons": "following message.button"
+        "buttons": "Последующие команды message.button относятся к этому сообщению"
       },
       "telegram.sendVideoNote": {
         "required": [
           "fileId"
         ],
         "captionSources": [],
-        "buttons": "following message.button"
+        "buttons": "Последующие команды message.button относятся к этому сообщению"
       }
     },
     "caption": {
       "maximum": 1024,
-      "unit": "Unicode scalar after supported provider entity parsing and whitespace normalization",
+      "unit": "Кодовая точка Unicode после обработки поддерживаемой разметки и нормализации пробелов",
       "staticError": "telegram_caption_too_long",
       "runtimeError": "telegram_caption_too_long",
       "truncation": false,
       "splitting": false,
-      "dynamicValidation": "before provider API"
+      "dynamicValidation": "Перед вызовом API провайдера"
     },
     "on.callback": {
       "required": [
@@ -74,11 +74,11 @@
         "funnel",
         "block"
       ],
-      "messageOrdinal": "1-based authored send operation in referenced block",
-      "target": "local block key",
-      "resolution": "exactly one authored choice button",
-      "conflicts": "reject multiple explicit handlers for one authorized action",
-      "authorization": "existing server-resolved callback authorizer and version pin",
+      "messageOrdinal": "Порядковый номер команды отправки в указанном блоке, начиная с 1",
+      "target": "Ключ локального блока",
+      "resolution": "Ровно одна кнопка с заданными признаками",
+      "conflicts": "Несколько явных обработчиков для одного разрешённого действия отклоняются",
+      "authorization": "Сервер проверяет допуск к нажатию и привязку к версии",
       "scope": "active composition, independent of current block",
       "restart": false
     },

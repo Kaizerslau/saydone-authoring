@@ -1,22 +1,12 @@
-# Внешние маршруты SayDone Language
+# Маршрутизация C2
 
-`external.route` сопоставляет exact normalized semantic input с logical block.
-В новом authoring один Project source содержит несколько Funnel по DEC-0213.
-Маршруты связывают их logical block keys внутри общей composition; отдельные
-версии Funnel выбирать не требуется. См. [полный пример](./examples/multi-funnel-routing.c2)
-и [порядок авторинга](./LANGUAGE.md#единый-project-и-несколько-funnel).
-Существующие runtime правила точного выбора ниже сохраняются. Provider/integration ограничиваются только явно
-написанными условиями, а технический route index не является ручным назначением
-Funnel к каналу.
-Ниже показаны изолированные top-level declarations: в текущей production grammar
-весь named call, включая аргументы, должен быть записан на одной строке.
+`external.route` связывает точное нормализованное значение входа с блоком проекта. Маршрут может вести в любую воронку того же исходника. При необходимости ограничьте маршрут каналом или конкретным подключением. Вызов `external.route` должен быть записан на одной строке. [Пример двух воронок](./examples/multi-funnel-routing.c2)
 
 ```text
 external.route gift(kind: text, value: gift, target: sales.open_gift)
 ```
 
-Это generic route: provider и integration не участвуют. Provider-aware вариант
-может ограничиться `provider`, если достаточно проверить принадлежность каналу:
+Этот маршрут подходит для любого канала и подключения. Чтобы ограничить маршрут Telegram, добавьте `provider`.
 
 ```text
 external.route telegram_event(kind: event, value: registration, provider: telegram, target: events.registration)
@@ -33,35 +23,19 @@ external.route telegram_gift(kind: text, value: gift, provider: telegram, fact: 
 Полные copy-ready examples, проверяемые production parser, доступны в
 [examples](./examples/).
 
-Unknown fact/version/payload fail closed через `C2ProviderFactRegistryV2`.
-Нельзя придумывать `deeplink=true`: используются только факты, доказанные и
-зарегистрированные provider adapter.
+Неизвестные факт, версия или значение отклоняются. Вместо вымышленных параметров вроде `deeplink=true` используйте только зарегистрированные факты канала.
 
-Lifecycle связывает logical target с server-owned stable `blockId` через
-`bindC2ExternalRouteIndexV2`. Runtime index не содержит исходник SayDone Language и сортируется по
-`routeKey`; source order не имеет смысла.
+SayDone связывает маршрут с устойчивым идентификатором блока при публикации. Порядок маршрутов в исходнике не влияет на выбор.
 
-Внутри funnel `next`, `on.event` и `on.command` принимают только local block
-key. Для cross-funnel перехода event/command сначала направляют в local
-transient block с `saveState: false`, а уже он выполняет
-`route other_funnel.block`.
+Внутри воронки `next`, `on.event` и `on.command` указывают на локальный блок. Для перехода по событию или команде в другую воронку укажите промежуточный блок с `saveState: false` и выполните в нём `route other_funnel.block`.
 
-Разрешение строгое:
-
-- один match → CN-1D `ResolvedExactTargetApplicationServiceV1`;
-- ноль matches + active flow → existing current-block path;
-- ноль matches без active flow → `unhandled`;
-- два и более matches → `ambiguous`, без fallback и исполнения.
-
-Priority, first match, latest wins, hidden specificity, regex, contains, fuzzy
-и similarity отсутствуют. Доказуемый overlap отклоняется до compile; оставшаяся
-runtime ambiguity fail closed.
+Если подходит ровно один маршрут, SayDone выполняет целевой блок. Если маршрутов нет, продолжается обработка в текущем блоке активного сценария. Если активного сценария нет, результат — `unhandled`. При двух и более совпадениях результат — `ambiguous`, без перехода и выполнения. Порядок объявления, приоритет, регулярные выражения, совпадение по части строки и приблизительный поиск не используются. Проверка отклоняет пересечения, которые можно обнаружить в исходнике.
 
 Telegram `/start` и `/start gift` — ordinary normalized input, не `START`, не
 restart и не mandatory entry. Callback candidate не допускается в generic
 external route: без active authorized continuation он остаётся stale/ignored.
 
-При однозначном authored route существующий Flow переходит к exact target текущей опубликованной версии даже после удаления старого блока. Flow ID, история и неиспользуемые значения сохраняются. Pending effects, payments, assets и timers сами по себе не блокируют навигацию. Значение проверяется при фактическом использовании; continuation ограничена областью исполнения. Точная политика — DEC-0216 и раздел «Независимая навигация» ниже.
+При однозначном authored route существующий Flow переходит к exact target текущей опубликованной версии даже после удаления старого блока. Flow ID, история и неиспользуемые значения сохраняются. Pending effects, payments, assets и timers сами по себе не блокируют навигацию. Значение проверяется при фактическом использовании; continuation ограничена областью исполнения. Подробности описаны в разделе «Переход при уже открытом сценарии».
 
 В переходной production-схеме Telegram ingress включает neutral V2 routing
 только когда для current deployment существует опубликованный immutable route
@@ -70,11 +44,7 @@ legacy path; это не создаёт route по умолчанию. Callback 
 index всегда остаётся в отдельном G1 authorization path.
 
 
-### История compatibility admission
-
-Прежние blanket guards и exact typed-input manifest comparison описаны в DEC-0214/DEC-0215 и EVID-0444/EVID-0446. Эти admission clauses заменены DEC-0216; они не являются текущим требованием к авторскому маршруту. Исторические canonical records сохранены без изменения.
-
-## Независимая навигация — DEC-0216
+## Переход при уже открытом сценарии
 
 Однозначный `external.route` текущей опубликованной композиции исполняет указанную существующую цель в том же Flow. Удалённая прежняя позиция, старые поля/счётчики и pending effects, checkout, assets или timers сами по себе не запрещают переход. ID, история и значения сохраняются; изменения делает только исполняемая логика. `/start` — обычный input, без implicit restart. При отсутствии маршрута нужен существующий stable block текущей композиции; historical fallback и угадывание цели не появляются.
 

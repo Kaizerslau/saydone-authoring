@@ -1,8 +1,6 @@
-# Операции и поток управления SayDone Language
+# Операции и переходы C2
 
-При проектировании новой операции, аргумента или grammar обязательно применение правила единого семантического словаря C2. Правило сохраняет описанный ниже действующий синтаксис.
-
-Общие операции не получают provider-prefixed вариантов:
+Используйте общие операции без префикса конкретного канала. Отдельные операции Telegram перечислены ниже.
 
 <!-- c2-operation-signatures:start -->
 - `analytics.track(event: ..., [properties: ...], [fields: ...])`;
@@ -23,11 +21,7 @@
 
 Квадратные скобки здесь обозначают необязательный аргумент, `|` — выбор ровно
 одного аргумента. Это условная запись сигнатуры, а не синтаксис исходника.
-Список обновляется командой `pnpm exec tsx scripts/generate-c2-operation-signatures.ts`.
-
-Это изолированные формы statement, а не самостоятельный документ SayDone Language. Каждый
-named call записывается на одной строке; полные production-valid examples есть
-в [examples](./examples/).
+Каждый вызов записывается на одной строке. Для полного исходника используйте [готовые примеры](./examples/README.md).
 
 Операции проверяются по exact именам аргументов, типам, references и допустимому
 контексту. Compiler принимает `C2ValidatedSemanticRevisionV2`, где raw source text
@@ -43,22 +37,9 @@ RuleSets, HTTP, schedules, subflows, effects и `BotPackageV1`.
 provider. Пример двух продуктов с одним checkout —
 [dynamic-checkout.c2](./examples/dynamic-checkout.c2).
 
-Resolved purchase values материализуются в immutable snapshot exact checkout
-operation: retry и recovery этой operation не перечитывают DataFields.
-`hosted_checkout` получает URL только из trusted `CHECKOUT_CREATED` lineage, а
-`PAYMENT_SUCCEEDED` продолжает Flow только после verified payment event с exact
-`paymentKey`. C2 не принимает provider credentials, произвольный checkout URL,
-client-controlled payment authority, арифметику или другие денежные выражения.
+SayDone фиксирует данные покупки при первом выполнении команды. При повторе той же операции поля заново не считываются. Кнопка `hosted_checkout` получает URL только из подтверждённого `CHECKOUT_CREATED` для этой операции. `PAYMENT_SUCCEEDED` продолжает сценарий только после подтверждённой оплаты с совпадающим `paymentKey`. Не указывайте в исходнике учётные данные провайдера, произвольную ссылку оплаты, полномочия клиента или денежные выражения.
 
-DEC-0219 задаёт для новых платных клубов композицию общих возможностей и авторские правила доступа; существование всех необходимых операций и payment data вне текущего блока ещё требует проверки. ISSUE-0022 сохраняет вопрос совместимости прежних обязательств.
-
-Публично проверенный end-to-end authoring path использует
-`checkoutType: one_time`. One-time checkout не является recurring subscription:
-этот набор не заявляет Prodamus recurring contract/callbacks, полноценную
-Closed Club purchase composition, Telegram join-request approval/removal,
-entitlement-aware reminders либо automatic expiry/grace/revoke. Для таких
-требований нельзя придумывать C2 syntax или считать успешную разовую оплату
-доказательством subscription lifecycle.
+Для разовой оплаты используйте `checkoutType: one_time`. Этот сценарий не описывает подписки Prodamus, управление заявками на вступление в Telegram, напоминания с учётом прав доступа, окончание доступа, льготный период или его отзыв. Не добавляйте для них конструкции, которых нет в справочнике.
 
 `input.capture(...) => local_block`, `on.text(...) => local_block` и
 `message.button(...)` с необязательной локальной целью `=> local_block` — структурный ввод, exact text и
