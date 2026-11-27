@@ -8,28 +8,10 @@
 
 ## Сценарии приёмки Acceptance V2
 
-`BotAcceptanceSpecV2` привязан к exact `sourceRevision`, `sourceChecksum` и
-`semanticChecksum`. Он использует semantic input, optional registered provider
-facts, logical block/DataField/content references и business events. Generated
-`stateKey`, rule/effect keys, runtime UUID, DB ID и transport ID в authored
-Acceptance запрещены.
+`BotAcceptanceSpecV2` привязан к точным `sourceRevision`, `sourceChecksum` и `semanticChecksum`. Он использует смысловые входные данные, необязательные зарегистрированные факты канала, логические ссылки на блоки, поля данных и контент, а также бизнес-события. В авторском сценарии Acceptance запрещены сгенерированные `stateKey`, ключи правил и эффектов, UUID исполнения, идентификаторы базы данных и транспорта.
 
-Обычная кнопка задаётся шагом `{"type":"button","funnel":"main","block":"start","key":"begin"}`.
-Это logical key из `message.button`; он должен однозначно определять кнопку в
-блоке. Compiler связывает его с generated событием в ScenarioV2, как в прежнем
-BotSpec acceptance, без callback payload в авторском сценарии. Это проверка
-reducer, не обход runtime callback authorization. Обычный semantic action input
-по-прежнему является командой/внешним входом и не выдаётся за callback.
+Обычная кнопка задаётся шагом `{"type":"button","funnel":"main","block":"start","key":"begin"}`. Это логический ключ из `message.button`; он должен однозначно определять кнопку в блоке. Компилятор связывает его со сгенерированным событием в ScenarioV2, как в прежних приёмочных сценариях BotSpec. Данные обратного вызова в авторском сценарии не задаются. Сценарий проверяет функцию перехода состояния (reducer); проверка разрешений на нажатие при реальном исполнении сохраняется. Команда или внешний вход в сценарии не имитируют нажатие кнопки.
 
-Canonical authoring lowering создаёт `ScenarioV2`; loader не добавляет сценарии
-и не вставляет implicit `START`. Несовпадение source/semantic/package binding
-даёт `acceptance.v2.source_binding_mismatch`.
+Преобразование авторского описания создаёт `ScenarioV2`; загрузчик не добавляет сценарии и не вставляет неявный `START`. Несоответствие связей между исходником, его смысловой моделью и пакетом вызывает `acceptance.v2.source_binding_mismatch`.
 
-Confirmation binding включает source revision/checksum, semantic checksum и
-compiled package checksum. Persisted source revision неизменяема; edit создаёт
-следующую revision. Persistence принимает injected `verifyC2SourceSnapshotV2`,
-который повторно parses source и сравнивает canonical semantic meaning;
-отдельно корректные, но не связанные source/snapshot отклоняются.
-`applyC2SourceReplacementV2` принимает только exact current
-revision/checksum и отклоняет stale source как `c2.patch_stale_source`. Fuzzy
-patch и requirement-repair model loop не входят в CN-1E.
+Подтверждение связывается с версией и контрольной суммой исходника, контрольной суммой смысловой модели и контрольной суммой скомпилированного пакета. Сохранённая версия исходника неизменяема; правка создаёт следующую версию. Перед сохранением SayDone повторно разбирает исходник и проверяет, что его смысл соответствует снимку. Отдельно корректные, но не связанные между собой исходник и снимок отклоняются. `applyC2SourceReplacementV2` принимает только точную текущую версию и её контрольную сумму; устаревший исходник отклоняется с кодом `c2.patch_stale_source`. Приблизительное применение исправлений и цикл исправления требований с помощью модели не входят в CN-1E.

@@ -3,7 +3,7 @@
   "sourceRepository": "Kaizerslau/saydone-authoring",
   "publicationSource": {
     "repository": "Kaizerslau/saydone",
-    "commit": "7dfdb1fdb46b33f60ff3e86f1f3481ea9f1cbea3"
+    "commit": "7183dc29e9bcd2120a76259e7ad848f576a5e312"
   },
   "legacySource": {
     "repository": "Kaizerslau/saydone-authoring",
@@ -19,12 +19,12 @@
     {
       "path": "docs/authoring/C2_PUBLICATION_PROVENANCE.md",
       "bytes": 435,
-      "sha256": "dcc96318c41cc2783933f65b234bc06a4f2bc74c759ad6e4fc82a31df3df1a6b"
+      "sha256": "2153ee592336f9d85cd6aa7971c86c9cd38a6f829bde00927b835acc3150c278"
     },
     {
       "path": "docs/authoring/c2/ACCEPTANCE_AND_LIFECYCLE.md",
-      "bytes": 3463,
-      "sha256": "94d93bbfe693e1ef67a8e6d0e548ec47d586f4c6b35c060278548cf815f57d2b"
+      "bytes": 4608,
+      "sha256": "6ccb47345dd580bd462ace662dde729100151e6863060b1d064d6e8f725530b0"
     },
     {
       "path": "docs/authoring/c2/COMPLETENESS_MATRIX.json",
@@ -33,13 +33,13 @@
     },
     {
       "path": "docs/authoring/c2/CORE_OPERATIONS.md",
-      "bytes": 8695,
-      "sha256": "598db2305c49136fa1a9d465489ffb158e53cc8e98aa4a3a081feefe474cf02d"
+      "bytes": 10054,
+      "sha256": "4355a77c2831d8dd1b29bbca3318800176a13cf64896e02458383ccdf615ee6d"
     },
     {
       "path": "docs/authoring/c2/DATA_AND_INTEGRATIONS.md",
-      "bytes": 5710,
-      "sha256": "ac353239fad02a5f7269bdc92535f8cc2d9a825e5b9966c549ca9289acd3ad86"
+      "bytes": 6486,
+      "sha256": "6970d6948e2e81fb74aca1d4be9745c3bf2fd82a98ad59d16f3a09937febef9a"
     },
     {
       "path": "docs/authoring/c2/examples/analytics.c2",
@@ -113,8 +113,8 @@
     },
     {
       "path": "docs/authoring/c2/examples/README.md",
-      "bytes": 4330,
-      "sha256": "3c4034fee7f17ea771c402895740b03c0021a031d49051ba9d2621c8a57374c5"
+      "bytes": 5204,
+      "sha256": "db1c5ef1f668bd600595bc0ea394f480c57229c327421af1a8a319d52e54de62"
     },
     {
       "path": "docs/authoring/c2/examples/start.c2",
@@ -168,13 +168,13 @@
     },
     {
       "path": "docs/authoring/c2/LANGUAGE.md",
-      "bytes": 22040,
-      "sha256": "ee3cf8f57d90d24cb958a04755d068d9a9ffdd2194e255c1c45c64932d5495aa"
+      "bytes": 26147,
+      "sha256": "e147cf8e23ad32ea7d6818168a6d7174658eab9779bd14e25cbeb975b17f535d"
     },
     {
       "path": "docs/authoring/c2/MACHINE_REFERENCE.md",
-      "bytes": 4485,
-      "sha256": "035c66c4f0bbeb3e73ff05847dc69927e57c7d81d981036c19ec06ae20febc42"
+      "bytes": 4799,
+      "sha256": "56a4def343a92456551fc267b7e2629a79778166454deac0998bbd908a3120d8"
     },
     {
       "path": "docs/authoring/c2/README.md",
@@ -183,18 +183,18 @@
     },
     {
       "path": "docs/authoring/c2/ROUTING.md",
-      "bytes": 11383,
-      "sha256": "e52773d50be549340f115e87ccf14f7a97a7a27b701012726c29e457a1eaf187"
+      "bytes": 13506,
+      "sha256": "6b6e6d68548b1ea81c460173e28b1acc39eb72c9a8dfe151d2f3973be34312dd"
     },
     {
       "path": "docs/authoring/providers/telegram.md",
-      "bytes": 2337,
-      "sha256": "777b09957cca19599a7f36757bb6f36530437e54cee904d96159c3197ce07f21"
+      "bytes": 2379,
+      "sha256": "3dcda475b84c3f7d588f7a2e29583e8a6271be88b646614910e11fb701fdf092"
     },
     {
       "path": "docs/authoring/saydone-script-v1.md",
-      "bytes": 39063,
-      "sha256": "ff76f615c026b4edd134daf2dfe955e6ce86211fd152da4476b5b9d3c09a26da"
+      "bytes": 42353,
+      "sha256": "5a9555163e3b2abaf2ab1da5b588d9558e1c739eae880c6460c50e8844a33677"
     },
     {
       "path": "docs/authoring/schemas/README.md",
@@ -203,8 +203,8 @@
     },
     {
       "path": "docs/authoring/script/examples.md",
-      "bytes": 5068,
-      "sha256": "8b60039dde09cc0f4cd3bf4f1988f2bb9216ae9c88e42197c6dbe08742cf792e"
+      "bytes": 5198,
+      "sha256": "cbf1f1ea1f33b9b1bc493f9dd56c0510b4af8c06ea3d644584105ce23bf12ac0"
     },
     {
       "path": "docs/authoring/script/index.json",
@@ -248,8 +248,8 @@
     },
     {
       "path": "legacy/v1-json/docs/AI_REGISTRY_CATALOG_V1.json",
-      "bytes": 44148,
-      "sha256": "34194d6fc6680573544baab97a43d3b2a4707eec13df4e9af54318b04bdbcfa8"
+      "bytes": 44257,
+      "sha256": "20276d2e4f4663cae6c0be3c5f821965e3a609a8ee6b2134fbaf97101aded71c"
     },
     {
       "path": "legacy/v1-json/docs/AI_START_HERE_V1.md",

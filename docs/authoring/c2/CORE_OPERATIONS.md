@@ -23,55 +23,29 @@
 одного аргумента. Это условная запись сигнатуры, а не синтаксис исходника.
 Каждый вызов записывается на одной строке. Для полного исходника используйте [готовые примеры](./examples/README.md).
 
-Операции проверяются по exact именам аргументов, типам, references и допустимому
-контексту. Compiler принимает `C2ValidatedSemanticRevisionV2`, где raw source text
-отсутствует, и переиспользует существующий BotSpec compiler, DataFields,
-RuleSets, HTTP, schedules, subflows, effects и `BotPackageV1`.
+SayDone проверяет точные имена аргументов, их типы, ссылки и допустимость операции в указанном месте исходника. После успешной проверки создаётся исполняемый пакет.
 
-У `billing.checkout` ключи identity (`paymentKey`, `paymentAccountKey`,
-`checkoutType`, `currency`) всегда статичны. `description`, `amount`,
-`buyerEmail` и поля одной фискальной позиции принимают literal либо явную ссылку
-`$data_field`. Это существующая DataField binding-модель, а не выражения:
-арифметика, interpolation и provider-prefixed аргументы не поддерживаются.
-Отсутствующее или некорректное значение завершает конкретный checkout до вызова
-provider. Пример двух продуктов с одним checkout —
-[dynamic-checkout.c2](./examples/dynamic-checkout.c2).
+У `billing.checkout` идентифицирующие параметры (`paymentKey`, `paymentAccountKey`, `checkoutType`, `currency`) всегда статичны. `description`, `amount`, `buyerEmail` и поля одной позиции чека принимают литерал либо явную ссылку `$data_field`. Здесь действует существующая модель привязки к полям данных: арифметика, подстановки в строку и аргументы с префиксом провайдера не поддерживаются. Отсутствующее или некорректное значение прекращает создание конкретной оплаты до обращения к провайдеру. Пример двух продуктов с общей операцией создания оплаты — [dynamic-checkout.c2](./examples/dynamic-checkout.c2).
 
 SayDone фиксирует данные покупки при первом выполнении команды. При повторе той же операции поля заново не считываются. Кнопка `hosted_checkout` получает URL только из подтверждённого `CHECKOUT_CREATED` для этой операции. `PAYMENT_SUCCEEDED` продолжает сценарий только после подтверждённой оплаты с совпадающим `paymentKey`. Не указывайте в исходнике учётные данные провайдера, произвольную ссылку оплаты, полномочия клиента или денежные выражения.
 
 Для разовой оплаты используйте `checkoutType: one_time`. Этот сценарий не описывает подписки Prodamus, управление заявками на вступление в Telegram, напоминания с учётом прав доступа, окончание доступа, льготный период или его отзыв. Не добавляйте для них конструкции, которых нет в справочнике.
 
-`input.capture(...) => local_block`, `on.text(...) => local_block` и
-`message.button(...)` с необязательной локальной целью `=> local_block` — структурный ввод, exact text и
-модификатор последнего сообщения, а не новые effect-producing операции.
-Их сигнатуры и ограничения — в [LANGUAGE](LANGUAGE.md#базовый-диалог).
+`input.capture(...) => local_block`, `on.text(...) => local_block` и `message.button(...)` с необязательной локальной целью `=> local_block` описывают соответственно ввод, точное совпадение текста и кнопку последнего сообщения. Они не являются новыми операциями, создающими эффекты. Их сигнатуры и ограничения — в [LANGUAGE](LANGUAGE.md#базовый-диалог).
 
-`telegram.sendPhoto`, `telegram.sendVideo` и `telegram.sendVideoNote` —
-единственные provider-specific отправки в этом слое. Каждая принимает literal
-Telegram `file_id` длиной 1–1024 без control characters; это не URL, не
-SayDone asset и не upload/download mechanism. Compiler помещает значение в
-обычный durable `SEND_CONTENT` outbox с уже pinned destination, retry и
-idempotency. Необходима server-resolved Telegram capability
-`telegram.file_id_media`; отсутствие capability завершается fail-closed.
-Пример — [telegram-file-id-media.c2](examples/telegram-file-id-media.c2).
+`telegram.sendPhoto`, `telegram.sendVideo` и `telegram.sendVideoNote` — единственные отправки с привязкой к конкретному провайдеру в этом слое. Каждая принимает литерал Telegram `file_id` длиной 1–1024 без управляющих символов. Этот аргумент не задаёт URL, ресурс SayDone или загрузку файла. Компилятор помещает значение в сохраняемую очередь `SEND_CONTENT` с закреплённым получателем, правилами повторных попыток и идемпотентности. Сервер должен подтвердить наличие возможности Telegram `telegram.file_id_media`; без неё отправка отклоняется. Пример — [telegram-file-id-media.c2](examples/telegram-file-id-media.c2).
 
-`next local_block` и `on.event`/`on.command` задают локальный control flow.
-`route other_funnel.block` — структурный cross-funnel transfer существующей
-composition boundary. Если standalone compilation не имеет exact composition,
-compiler возвращает `c2.compile.internal_route_requires_composition`, а не
-угадывает target или создаёт второй runtime.
+`next local_block` и `on.event`/`on.command` задают локальные переходы. `route other_funnel.block` переводит выполнение между воронками одной композиции. Если при отдельной компиляции точный состав композиции неизвестен, компилятор возвращает `c2.compile.internal_route_requires_composition`: он не угадывает цель и не создаёт отдельную среду исполнения.
 
-`saveState:true` используется по умолчанию и допускает durable position.
-`saveState:false` запускает transient chain; если она не достигает stateful
-block, CN-1D завершает invocation без искусственного active flow.
+`saveState:true` используется по умолчанию и разрешает сохранять текущую позицию. `saveState:false` запускает цепочку переходных блоков. Если она не достигает блока с сохраняемым состоянием, среда исполнения CN-1D завершает вызов без создания искусственного активного выполнения.
 
 
 ## Подтверждение оплаты после навигации
 
-Billing сохраняет оплату независимо от текущего блока и реакции C2. Авторская реакция `on.event(name: PAYMENT_SUCCEEDED, paymentKey: course) => done` выбирается в текущей опубликованной логике: разместите такой handler во всех блоках, из которых нужна реакция на `course`, в том числе в меню, куда ведёт `/start`. Существующего `on.event` достаточно; platform-wide automatic subscription нет. В остальных блоках отсутствие handler означает отсутствие авторского действия. `paymentKey` — ключ исходного checkout, private result сохраняет также exact paymentExecutionId; новая навигация не переназначает старый платёж новому checkout.
+Billing сохраняет оплату независимо от текущего блока и реакции C2. Обработчик `on.event(name: PAYMENT_SUCCEEDED, paymentKey: course) => done` выбирается в текущей опубликованной логике. Разместите его во всех блоках, из которых нужна реакция на `course`, в том числе в меню, куда ведёт `/start`. Достаточно существующего `on.event`; автоматической подписки на событие во всей платформе нет. В блоках без обработчика авторское действие не выполняется. `paymentKey` — ключ исходной операции создания оплаты. Во внутреннем результате сохраняется также точный `paymentExecutionId`; навигация не связывает старый платёж с новой операцией создания оплаты.
 
-В кабинете автоматически виден один системный факт `PAYMENT_SUCCEEDED, paymentKey: course` в достоверно связанном диалоге. Это не Telegram send и не результат reducer. Полный последний authenticated webhook показывается owner в системных данных Entity одним readonly значением; `field`/`data.set` не нужны. Он не входит в C2 DataView/AI context/исходящие сообщения. Отсутствие causal диалога не мешает Billing и не создаёт фиктивную переписку.
+В кабинете автоматически отображается один системный факт `PAYMENT_SUCCEEDED, paymentKey: course` в достоверно связанном диалоге. Он не является отправкой в Telegram или результатом функции перехода состояния (reducer). Последний полный вебхук с подтверждённой подлинностью показывается владельцу в системных данных Entity одним значением только для чтения; `field`/`data.set` не нужны. Эти данные не входят в C2 DataView, контекст ИИ или исходящие сообщения. Если диалог, связанный с оплатой, отсутствует, Billing продолжает работу, а фиктивная переписка не создаётся.
 
-Photo/video принимают optional `text` или `content` для caption и последующие `message.button`. VideoNote поддерживает кнопки без caption. Каждая операция создаёт один SEND_CONTENT с закреплённой доставкой. Лимиты приведены в LANGUAGE.md, обработка старой кнопки через `on.callback` — в ROUTING.md.
+Отправки фото и видео принимают необязательный `text` или `content` для подписи и следующие за ними `message.button`. Видеосообщение поддерживает кнопки без подписи. Каждая операция создаёт одно задание `SEND_CONTENT`; получатель и параметры доставки фиксируются при его создании. Лимиты приведены в LANGUAGE.md, обработка старой кнопки через `on.callback` — в ROUTING.md.
 
-Статическая HTTPS URL-кнопка: `message.button(label: "Открыть сайт", url: "https://example.com")` без перехода; можно смешивать с choice-кнопками и задавать `row` для всех кнопок. См. [пример](examples/url-buttons.c2). Checkout URL остаётся исключительно trusted runtime результатом.
+Статическая кнопка с HTTPS-ссылкой: `message.button(label: "Открыть сайт", url: "https://example.com")` без перехода. Её можно сочетать с кнопками выбора, задавая `row` для всех кнопок. См. [пример](examples/url-buttons.c2). Ссылка оплаты по-прежнему поступает только из подтверждённого результата исполнения.

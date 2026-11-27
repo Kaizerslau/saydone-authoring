@@ -15,15 +15,13 @@
 
 Для `buttonAction` допустимо только `hosted_checkout`. Платёжную ссылку выдаёт SayDone после подтверждения создания оплаты. Указывать её или платёжные данные в исходнике нельзя. При недоступности нужной возможности операция отклоняется.
 
-`telegram.sendPhoto(fileId: ...)`, `telegram.sendVideo(fileId: ...)` и
-`telegram.sendVideoNote(fileId: ...)` принимают только literal Telegram
-`file_id` в виде строкового литерала. Требуется возможность `telegram.file_id_media` и получатель, которого SayDone определяет и закрепляет перед отправкой. Ссылка на файл и произвольный вызов провайдера здесь не поддерживаются.
+`telegram.sendPhoto(fileId: ...)`, `telegram.sendVideo(fileId: ...)` и `telegram.sendVideoNote(fileId: ...)` принимают только Telegram `file_id` в виде строкового литерала. Требуется возможность `telegram.file_id_media` и получатель, которого SayDone определяет и закрепляет перед отправкой. Ссылка на файл и произвольный вызов провайдера здесь не поддерживаются.
 
 
-Медиа-сигнатуры: `telegram.sendPhoto(fileId, text? | content?)`, `telegram.sendVideo(fileId, text? | content?)`, `telegram.sendVideoNote(fileId)`. Text/content взаимоисключающие. Последующие message.button принадлежат этому же медиа. Caption — до 1024 декодированных Unicode scalars; динамические значения проверяются после рендеринга, без разделения/обрезания.
+Медиа-сигнатуры: `telegram.sendPhoto(fileId, text? | content?)`, `telegram.sendVideo(fileId, text? | content?)`, `telegram.sendVideoNote(fileId)`. `text` и `content` взаимоисключающие. Следующие команды `message.button` относятся к этому же сообщению с медиа. Подпись — до 1024 декодированных скалярных значений Unicode. Динамические значения проверяются после формирования текста; подпись не разбивается и не обрезается.
 
-Обычная статическая HTTPS-ссылка задаётся `message.button(label: "Открыть сайт", url: "https://example.com", row: 1)` без перехода. Её можно смешать с callback-кнопками, указывая row для всех. См. `examples/url-buttons.c2`; hosted_checkout сохраняет trusted CHECKOUT_CREATED lineage.
+Обычная статическая HTTPS-ссылка задаётся `message.button(label: "Открыть сайт", url: "https://example.com", row: 1)` без перехода. Её можно сочетать с кнопками обратного вызова, указывая `row` для всех. См. `examples/url-buttons.c2`. Для `hosted_checkout` сохраняется проверка связи ссылки с доверенным `CHECKOUT_CREATED`.
 
-`on.callback(key)` внутри блока задаёт вход в него для всех авторизованных origins с данным ключом. Локальная цель `message.button` после `=>` необязательна. Legacy `on.callback(key, funnel?, block?, message?) => local_block` выбирает один origin. Funnel/block задаются парой, message — положительный номер authored отправки. Явное правило имеет приоритет над локальным, пересечения явных правил отвергаются. [Маршрутизация](ROUTING.md) · [Пример](examples/callback-entry.c2)
+`on.callback(key)` внутри блока задаёт вход в него для всех разрешённых исходных кнопок с данным ключом. Локальная цель `message.button` после `=>` необязательна. Прежняя форма `on.callback(key, funnel?, block?, message?) => local_block` выбирает одну исходную кнопку. `funnel`/`block` задаются парой, `message` — положительный порядковый номер команды отправки в исходнике. Явное правило имеет приоритет над локальным, пересечения явных правил отвергаются. [Маршрутизация](ROUTING.md) · [Пример](examples/callback-entry.c2)
 
 Структурированная справка: [mediaCallbackReference в COMPLETENESS_MATRIX.json](COMPLETENESS_MATRIX.json).

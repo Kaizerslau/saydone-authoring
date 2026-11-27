@@ -58,7 +58,7 @@
       "verification": "canonical_preview_all_gates"
     },
     "Conditions": {
-      "description": "Проверяет чистое условие над DataField.",
+      "description": "Проверяет условие по значению поля данных, не изменяя данные.",
       "input": "Ограниченный Conditions AST.",
       "result": "Логическое значение для маршрута или RuleSet.",
       "constraints": "Нет выражений, побочных действий и неявных преобразований.",
@@ -113,7 +113,7 @@
       "verification": "canonical_preview_all_gates"
     },
     "semantic_action": {
-      "description": "Объявляет переносимое действие сообщения.",
+      "description": "Объявляет действие сообщения, не привязанное к конкретному каналу.",
       "input": "choice, url, request_contact или request_location.",
       "result": "Публичное действие интерфейса.",
       "constraints": "Нельзя смешивать несовместимые раскладки.",
@@ -157,7 +157,7 @@
       "verification": "canonical_preview_all_gates"
     },
     "qualification": {
-      "description": "Связывает требования со сценарными доказательствами.",
+      "description": "Связывает требования с проверяющими их сценариями.",
       "input": "Объект qualification текущего Bundle.",
       "result": "Результат проверки покрытия требований.",
       "constraints": "SayDone проверяет требования после выполнения приёмочных сценариев.",
@@ -452,7 +452,7 @@
       "maxArgs": 8,
       "output": "target",
       "policy": "coalesce",
-      "description": "Возвращает первое существующее ненулевое значение.",
+      "description": "Возвращает первое значение, которое присутствует и не равно null.",
       "input": "От 2 до 8 совместимых значений.",
       "result": "Значение типа target.",
       "constraints": "Только литерал или точная ссылка $from; без вложенных преобразований и побочных действий.",

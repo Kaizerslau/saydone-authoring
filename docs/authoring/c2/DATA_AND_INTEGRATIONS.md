@@ -4,22 +4,13 @@
 
 `data.set`, `data.unset`, `resultField` и сохранение HTTP-ответа используют ключ объявленного поля. Проверка отклоняет неизвестный ключ.
 
-`ruleset` использует bounded Conditions и `first_match` semantics существующего
-compiler. Его `resultField` записывает сам `rules.apply`: тот же field нельзя
-заранее записывать вручную в одной transient transition chain. SayDone Language не добавляет
-произвольный expression evaluator.
+`ruleset` проверяет условия Conditions в поддерживаемой форме и выбирает первое совпадение (`first_match`) по правилам существующего компилятора. Поле `resultField` записывает сама команда `rules.apply`: в той же цепочке переходных блоков это поле нельзя предварительно записывать вручную. Вычисление произвольных выражений не поддерживается.
 
 Внутри блока ставьте `data.set`, `data.unset`, `rules.apply` и `schedule.cancel` перед `message.send`, `schedule.create`, `http.request` и `analytics.track`. В этом порядке переход сначала обновляет данные, а затем подготавливает внешние действия.
 
-`http` объявляет method, endpoint, idempotency, optional credential reference и
-body mappings. `http.request` создаёт существующий typed effect, а `http.save`
-связывает JSON pointer response с DataField. Secrets и raw provider payload не
-помещаются в diagnostics SayDone Language или route index.
+`http` объявляет метод, адрес, режим идемпотентности, необязательную ссылку на учётные данные и соответствия полей тела запроса. `http.request` создаёт типизированное задание на запрос, а `http.save` связывает путь JSON Pointer в ответе с полем данных. Секретные значения и исходные данные провайдера не включаются в диагностику SayDone Language или указатель маршрутов.
 
-`schedule.create` использует `after` либо `at` и logical target. Compiler
-переиспользует существующий schedule effect; CN-1D runtime сохраняет exact
-stable target и independent timer lineage. `schedule.cancel` использует тот же
-logical schedule ID. Автоматического DataField snapshot/capture нет.
+`schedule.create` использует `after` либо `at` и логическую цель. При создании расписания SayDone запоминает конкретный целевой блок и сведения о том, каким выполнением был создан таймер. Каждый таймер сохраняет эти сведения независимо от других таймеров. `schedule.cancel` использует тот же логический идентификатор расписания. Значения полей данных автоматически не фиксируются и не копируются.
 
 ## События аналитики
 
@@ -40,7 +31,7 @@ analytics.track(event: "lead_progress", properties: [step:"qualified"], fields: 
 Значения полей фиксируются после изменений данных текущего перехода перед
 постановкой эффекта; отсутствующее значение становится `null`. Worker берёт
 сохранённые значения, последующие изменения поля событие не меняют. В цепочке
-временных блоков применяются общие фазы перехода; две отдельные точки со своими
+переходных блоков применяются общие фазы перехода; две отдельные точки со своими
 значениями следует разделять обычным переходом, как в
 [полном примере](./examples/analytics.c2).
 
