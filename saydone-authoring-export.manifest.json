@@ -3,11 +3,11 @@
   "sourceRepository": "Kaizerslau/saydone-authoring",
   "publicationSource": {
     "repository": "Kaizerslau/saydone",
-    "commit": "7183dc29e9bcd2120a76259e7ad848f576a5e312"
+    "commit": "d448f4efdef7e5a5dbc36fe64f38d4699cb39d86"
   },
   "legacySource": {
     "repository": "Kaizerslau/saydone-authoring",
-    "manifestSha256": "91490761b001b50acdb916ba75d4d07afffb51bb4fb4a944989f0d1b50c01f30",
+    "manifestSha256": "cef0be8e93f026f5520a60b0021f191c3e3de24f6ec7ec7f7693d6cf73890dae",
     "files": 44
   },
   "files": [
@@ -19,7 +19,7 @@
     {
       "path": "docs/authoring/C2_PUBLICATION_PROVENANCE.md",
       "bytes": 435,
-      "sha256": "2153ee592336f9d85cd6aa7971c86c9cd38a6f829bde00927b835acc3150c278"
+      "sha256": "5f81c0a5ee1f130e5491ac30671184cc351ee64fac4ca71d937a0c9f1dd95666"
     },
     {
       "path": "docs/authoring/c2/ACCEPTANCE_AND_LIFECYCLE.md",
@@ -193,8 +193,8 @@
     },
     {
       "path": "docs/authoring/saydone-script-v1.md",
-      "bytes": 42353,
-      "sha256": "5a9555163e3b2abaf2ab1da5b588d9558e1c739eae880c6460c50e8844a33677"
+      "bytes": 50156,
+      "sha256": "d16c8355024307a5c4fd6734554879a52545198f06063540dfeaa0ec2d307128"
     },
     {
       "path": "docs/authoring/schemas/README.md",
