@@ -2,12 +2,12 @@
   "exportVersion": 2,
   "sourceRepository": "Kaizerslau/saydone-authoring",
   "publicationSource": {
-    "repository": "Kaizerslau/saydone",
-    "commit": "d448f4efdef7e5a5dbc36fe64f38d4699cb39d86"
+    "repository": "Kaizerslau/saydone_v2",
+    "commit": "4bfe4811a1e47fbdb4cec86491bd6e7f02a68d71"
   },
   "legacySource": {
     "repository": "Kaizerslau/saydone-authoring",
-    "manifestSha256": "cef0be8e93f026f5520a60b0021f191c3e3de24f6ec7ec7f7693d6cf73890dae",
+    "manifestSha256": "32723cc5d1955ce00ae61a30bb9e6325a35571206c4e613950c4f9dd699bf3be",
     "files": 44
   },
   "files": [
@@ -18,13 +18,13 @@
     },
     {
       "path": "docs/authoring/C2_PUBLICATION_PROVENANCE.md",
-      "bytes": 435,
-      "sha256": "5f81c0a5ee1f130e5491ac30671184cc351ee64fac4ca71d937a0c9f1dd95666"
+      "bytes": 438,
+      "sha256": "2b766372536ad9a3281cadcdd2ebd5a9ad4ad34f42c5f280219ce379f7d292a5"
     },
     {
       "path": "docs/authoring/c2/ACCEPTANCE_AND_LIFECYCLE.md",
-      "bytes": 4608,
-      "sha256": "6ccb47345dd580bd462ace662dde729100151e6863060b1d064d6e8f725530b0"
+      "bytes": 7548,
+      "sha256": "c7edf30b281506065fff5282a0f64574fbbe5a08bf0d1713ab6f91bf7430921c"
     },
     {
       "path": "docs/authoring/c2/COMPLETENESS_MATRIX.json",
@@ -33,8 +33,8 @@
     },
     {
       "path": "docs/authoring/c2/CORE_OPERATIONS.md",
-      "bytes": 10054,
-      "sha256": "4355a77c2831d8dd1b29bbca3318800176a13cf64896e02458383ccdf615ee6d"
+      "bytes": 9859,
+      "sha256": "94805803f7bcc3768109f6a722987619ab6f2093ee58800905b3a30548a01ad7"
     },
     {
       "path": "docs/authoring/c2/DATA_AND_INTEGRATIONS.md",
@@ -113,8 +113,8 @@
     },
     {
       "path": "docs/authoring/c2/examples/README.md",
-      "bytes": 5204,
-      "sha256": "db1c5ef1f668bd600595bc0ea394f480c57229c327421af1a8a319d52e54de62"
+      "bytes": 5232,
+      "sha256": "d844818fbeabcf3500bbe7141533c059b76c47fb98e05e3c31e6b8da3103baf2"
     },
     {
       "path": "docs/authoring/c2/examples/start.c2",
@@ -193,8 +193,8 @@
     },
     {
       "path": "docs/authoring/saydone-script-v1.md",
-      "bytes": 50156,
-      "sha256": "d16c8355024307a5c4fd6734554879a52545198f06063540dfeaa0ec2d307128"
+      "bytes": 53114,
+      "sha256": "a5a1870059c953221cf2be66748e51d6ebb3c3d161575bc8f94a6db50f91c10b"
     },
     {
       "path": "docs/authoring/schemas/README.md",
@@ -203,8 +203,8 @@
     },
     {
       "path": "docs/authoring/script/examples.md",
-      "bytes": 5198,
-      "sha256": "cbf1f1ea1f33b9b1bc493f9dd56c0510b4af8c06ea3d644584105ce23bf12ac0"
+      "bytes": 8217,
+      "sha256": "a02983473700a0112d02636ff52632bf017e22344def48a8e97fc6c0ddd57666"
     },
     {
       "path": "docs/authoring/script/index.json",
