@@ -61,7 +61,7 @@ funnel main {
 
 ## Разовая покупка
 
-Перед запуском подключите платёжный аккаунт с ключом `merchant`. Сценарий показывает кнопку оплаты после того, как провайдер подготовит страницу, и подтверждает покупку после получения события об оплате.
+Перед запуском выберите кассу для проекта и подставьте её ключ вместо `cashbox_example`. Сценарий показывает кнопку оплаты после того, как провайдер подготовит страницу, и подтверждает покупку после получения события об оплате.
 
 ```text
 language "saydone-script/1"
@@ -74,7 +74,7 @@ funnel main {
     on.event(value: CHECKOUT_CREATE_FAILED, paymentKey: order) => failed
     data.set(field: title, value: "Покупка")
     data.set(field: price, value: "120.00")
-    billing.checkout(paymentKey: order, paymentAccountKey: merchant, checkoutType: one_time, description: $title, amount: $price, currency: RUB)
+    billing.checkout(paymentKey: order, paymentAccountKey: cashbox_example, checkoutType: one_time, description: $title, amount: $price, currency: RUB)
   }
   block pay {
     on.event(value: PAYMENT_SUCCEEDED, paymentKey: order) => paid
@@ -83,6 +83,49 @@ funnel main {
   }
   block failed { message.send(text: "Не удалось подготовить оплату") }
   block paid { message.send(text: "Оплата подтверждена") }
+}
+```
+
+## Обычная оплата и подписной тариф Prodamus
+
+Подключите в кабинете тестовую кассу Prodamus и выберите её для проекта. Замените `cashbox_prodamus` фактическим ключом выбранной кассы, `123` ID тарифа Payform, сумму и описание ожидаемыми значениями. Настройте деморежим, фиксированную цену и период списаний в Payform. Сумма первой оплаты и всех автосписаний должна совпадать с `amount`, без меняющейся скидки. Обработчик в блоке после оплаты доступен для последующих подтверждённых событий. Автоматическая обработка очередного списания зависит от получения подписанного исходного ref и явного признака успеха. Их наличие требуется подтвердить на действующей форме Prodamus.
+
+```text
+language "saydone-script/1"
+project prodamus_demo(name: "Оплата", locale: "ru")
+funnel main {
+  block start {
+    on.message(command: start, priority: true)
+    message.send(text: "Выберите оплату")
+    message.button(value: once, label: "Разовая оплата") => once
+    message.button(value: tariff, label: "Подписка") => tariff
+    on.event(value: PAYMENT_SUCCEEDED, paymentKey: order) => paid
+  }
+  block once {
+    billing.checkout(paymentKey: order, paymentAccountKey: cashbox_prodamus, checkoutType: one_time, description: "Разовая оплата", amount: 120.00, currency: RUB)
+    on.event(value: CHECKOUT_CREATED, paymentKey: order) => pay
+    on.event(value: CHECKOUT_CREATE_FAILED, paymentKey: order) => failed
+    on.event(value: PAYMENT_SUCCEEDED, paymentKey: order) => paid
+  }
+  block tariff {
+    billing.checkout(paymentKey: order, paymentAccountKey: cashbox_prodamus, checkoutType: recurring_contract, subscription: 123, description: "Подписка", amount: 120.00, currency: RUB)
+    on.event(value: CHECKOUT_CREATED, paymentKey: order) => pay
+    on.event(value: CHECKOUT_CREATE_FAILED, paymentKey: order) => failed
+    on.event(value: PAYMENT_SUCCEEDED, paymentKey: order) => paid
+  }
+  block pay {
+    message.send(text: "Перейдите к оплате")
+    message.button(label: "Оплатить", action: hosted_checkout, row: 1)
+    on.event(value: PAYMENT_SUCCEEDED, paymentKey: order) => paid
+  }
+  block paid {
+    message.send(text: "Оплата подтверждена")
+    on.event(value: PAYMENT_SUCCEEDED, paymentKey: order) => paid
+  }
+  block failed {
+    message.send(text: "Не удалось создать ссылку")
+    on.event(value: PAYMENT_SUCCEEDED, paymentKey: order) => paid
+  }
 }
 ```
 
